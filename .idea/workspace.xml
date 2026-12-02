@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f3a841f5-233d-4732-b091-12071a298b0a" name="Changes" comment="feat: create home page with header, footer, index with ACF option">
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -64,23 +65,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000100782" />
-      <entry key="MS500" value="1.0108034524078138" />
-      <entry key="S2" value="1.854769888484161" />
-      <entry key="S5" value="4.625228023902414" />
-      <entry key="S10" value="9.48077786302772" />
-      <entry key="S30" value="25.45364245470786" />
-      <entry key="S60" value="36.77170143093633" />
-      <entry key="M2" value="45.09026113927675" />
-      <entry key="M5" value="51.27435621986577" />
-      <entry key="M10" value="53.57205274828109" />
-      <entry key="M15" value="54.36651418854416" />
-      <entry key="M30" value="55.175732009888954" />
-      <entry key="H1" value="55.58671433341587" />
-      <entry key="H2" value="56.02888423451259" />
-      <entry key="H4" value="60.2794981480123" />
-      <entry key="D1" value="108.08020520465136" />
-      <entry key="W1" value="136.043396029294" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000864" />
+      <entry key="S10" value="1.0000005048884795" />
+      <entry key="S30" value="1.0165434586751712" />
+      <entry key="S60" value="1.228557562202598" />
+      <entry key="M2" value="1.9703684992807098" />
+      <entry key="M5" value="4.284644291281709" />
+      <entry key="M10" value="7.123051161330298" />
+      <entry key="M15" value="8.869902020927029" />
+      <entry key="M30" value="11.758167001863015" />
+      <entry key="H1" value="17.72082949432891" />
+      <entry key="H2" value="30.273081777212493" />
+      <entry key="H4" value="46.99629468025084" />
+      <entry key="D1" value="112.43104966418831" />
+      <entry key="W1" value="149.04715765533982" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -102,23 +103,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9862327045032918" />
-      <entry key="MS500" value="1.0079960473615972" />
-      <entry key="S2" value="1.8429031255755668" />
-      <entry key="S5" value="4.581481340911804" />
-      <entry key="S10" value="9.431188003929387" />
-      <entry key="S30" value="25.424000413980398" />
-      <entry key="S60" value="36.7543418314257" />
-      <entry key="M2" value="45.08083583893473" />
-      <entry key="M5" value="51.27038968750686" />
-      <entry key="M10" value="53.57003511512811" />
-      <entry key="M15" value="54.36516133481617" />
-      <entry key="M30" value="55.175051667866676" />
-      <entry key="H1" value="55.586373176573616" />
-      <entry key="H2" value="56.02871327351299" />
-      <entry key="H4" value="60.279411389922316" />
-      <entry key="D1" value="108.08018834969232" />
-      <entry key="W1" value="136.04339341930125" />
+      <entry key="MS100" value="0.9526379980439373" />
+      <entry key="MS500" value="0.9903428719330246" />
+      <entry key="S2" value="0.9975769252644544" />
+      <entry key="S5" value="0.9990300646389895" />
+      <entry key="S10" value="0.9995154184423094" />
+      <entry key="S30" value="1.0163705688385487" />
+      <entry key="S60" value="1.2284025165144177" />
+      <entry key="M2" value="1.9701273436734226" />
+      <entry key="M5" value="4.283204682240937" />
+      <entry key="M10" value="7.1205365615807725" />
+      <entry key="M15" value="8.867328529753461" />
+      <entry key="M30" value="11.756180365084068" />
+      <entry key="H1" value="17.719569695049433" />
+      <entry key="H2" value="30.272345930054186" />
+      <entry key="H4" value="46.99588566817196" />
+      <entry key="D1" value="112.43097129197074" />
+      <entry key="W1" value="149.04714598960157" />
     </decayedShown>
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/opt/homebrew/Cellar/php/8.5.8/bin/php">
@@ -208,7 +209,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "feature/create-home-page",
+    "git-widget-placeholder": "main",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
