@@ -4,20 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f3a841f5-233d-4732-b091-12071a298b0a" name="Changes" comment="ajout .gitignore">
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/functions.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/header.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/inc/acf-options.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/inc/theme-setup.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/style.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+    <list default="true" id="f3a841f5-233d-4732-b091-12071a298b0a" name="Changes" comment="feat: create home page with header, footer, index with ACF option">
+      <change afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,12 +33,17 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="composer.json" />
-        <option value="CSS File" />
         <option value="PHP File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -69,23 +64,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.046496904138526" />
-      <entry key="MS500" value="6.65036067535593" />
-      <entry key="S2" value="11.811116120031935" />
-      <entry key="S5" value="13.591238923814556" />
-      <entry key="S10" value="14.280030127142837" />
-      <entry key="S30" value="16.261736294770195" />
-      <entry key="S60" value="20.813273817844742" />
-      <entry key="M2" value="27.31147931373903" />
-      <entry key="M5" value="37.23005717814034" />
-      <entry key="M10" value="45.215927787809854" />
-      <entry key="M15" value="49.62181741609893" />
-      <entry key="M30" value="56.031196508720605" />
-      <entry key="H1" value="61.49202623646184" />
-      <entry key="H2" value="67.7653574148895" />
-      <entry key="H4" value="74.21770525205311" />
-      <entry key="D1" value="83.48346655463529" />
-      <entry key="W1" value="85.62364239899024" />
+      <entry key="MS100" value="1.0000000000100782" />
+      <entry key="MS500" value="1.0108034524078138" />
+      <entry key="S2" value="1.854769888484161" />
+      <entry key="S5" value="4.625228023902414" />
+      <entry key="S10" value="9.48077786302772" />
+      <entry key="S30" value="25.45364245470786" />
+      <entry key="S60" value="36.77170143093633" />
+      <entry key="M2" value="45.09026113927675" />
+      <entry key="M5" value="51.27435621986577" />
+      <entry key="M10" value="53.57205274828109" />
+      <entry key="M15" value="54.36651418854416" />
+      <entry key="M30" value="55.175732009888954" />
+      <entry key="H1" value="55.58671433341587" />
+      <entry key="H2" value="56.02888423451259" />
+      <entry key="H4" value="60.2794981480123" />
+      <entry key="D1" value="108.08020520465136" />
+      <entry key="W1" value="136.043396029294" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -107,23 +102,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9715503930153893" />
-      <entry key="MS500" value="6.601165619686959" />
-      <entry key="S2" value="11.790038944707101" />
-      <entry key="S5" value="13.581628926748904" />
-      <entry key="S10" value="14.274998247534176" />
-      <entry key="S30" value="16.259828754044158" />
-      <entry key="S60" value="20.81204653976505" />
-      <entry key="M2" value="27.310663833772516" />
-      <entry key="M5" value="37.229592373599814" />
-      <entry key="M10" value="45.2156346482404" />
-      <entry key="M15" value="49.62159953047823" />
-      <entry key="M30" value="56.03107144068197" />
-      <entry key="H1" value="61.491956740211684" />
-      <entry key="H2" value="67.76531843356004" />
-      <entry key="H4" value="74.21768351648024" />
-      <entry key="D1" value="83.48346238726423" />
-      <entry key="W1" value="85.62364178558131" />
+      <entry key="MS100" value="0.9862327045032918" />
+      <entry key="MS500" value="1.0079960473615972" />
+      <entry key="S2" value="1.8429031255755668" />
+      <entry key="S5" value="4.581481340911804" />
+      <entry key="S10" value="9.431188003929387" />
+      <entry key="S30" value="25.424000413980398" />
+      <entry key="S60" value="36.7543418314257" />
+      <entry key="M2" value="45.08083583893473" />
+      <entry key="M5" value="51.27038968750686" />
+      <entry key="M10" value="53.57003511512811" />
+      <entry key="M15" value="54.36516133481617" />
+      <entry key="M30" value="55.175051667866676" />
+      <entry key="H1" value="55.586373176573616" />
+      <entry key="H2" value="56.02871327351299" />
+      <entry key="H4" value="60.279411389922316" />
+      <entry key="D1" value="108.08018834969232" />
+      <entry key="W1" value="136.04339341930125" />
     </decayedShown>
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/opt/homebrew/Cellar/php/8.5.8/bin/php">
@@ -213,7 +208,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "feature/create-home-page",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -262,7 +257,7 @@
       <workItem from="1795796880945" duration="1762000" />
       <workItem from="1796113958462" duration="3000" />
       <workItem from="1796117993679" duration="589000" />
-      <workItem from="1796119531042" duration="7002000" />
+      <workItem from="1796119531042" duration="7654000" />
     </task>
     <task id="LOCAL-00001" summary="ajout .gitignore">
       <option name="closed" value="true" />
@@ -280,7 +275,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795724632966</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="feat: create home page with header, footer, index with ACF option">
+      <option name="closed" value="true" />
+      <created>1796204479582</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1796204479582</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -299,7 +302,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="ajout .gitignore" />
-    <option name="LAST_COMMIT_MESSAGE" value="ajout .gitignore" />
+    <MESSAGE value="feat: create home page with header, footer, index with ACF option" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: create home page with header, footer, index with ACF option" />
   </component>
   <component name="WordPressConfiguration" enabled="true">
     <wordpressPath>$PROJECT_DIR$</wordpressPath>
