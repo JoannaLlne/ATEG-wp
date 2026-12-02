@@ -1,0 +1,77 @@
+ ------ ----------------------------------------------------------------------- 
+  Line   themes/ateg_theme/footer.php                                           
+ ------ ----------------------------------------------------------------------- 
+  97     Parameter #1 $args of function wp_nav_menu expects array{menu?:        
+         int|string|WP_Term, menu_class?: string, menu_id?: string,             
+         container?: string, container_class?: string, container_id?: string,   
+         container_aria_label?: string, fallback_cb?: (callable():              
+         mixed)|false, ...}, array{theme_location: 'footer', container: false,  
+         menu_class: 'site-footer__menu', fallback_cb: false, depth: 1} given.  
+         🪪  argument.type                                                      
+         💡  Offset 'container' (string) does not accept type false.            
+         at web/app/themes/ateg_theme/footer.php:97                             
+  130    Parameter #1 $text of function esc_html expects string, string|false   
+         given.                                                                 
+         🪪  argument.type                                                      
+         at web/app/themes/ateg_theme/footer.php:130                            
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------- 
+  Line   themes/ateg_theme/front-page.php                                      
+ ------ ---------------------------------------------------------------------- 
+  14     Function get_field not found.                                         
+         🪪  function.notFound                                                 
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+         at web/app/themes/ateg_theme/front-page.php:14                        
+  26     Function get_field not found.                                         
+         🪪  function.notFound                                                 
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+         at web/app/themes/ateg_theme/front-page.php:26                        
+  66     Function get_field not found.                                         
+         🪪  function.notFound                                                 
+         💡  Learn more at https://phpstan.org/user-guide/discovering-symbols  
+         at web/app/themes/ateg_theme/front-page.php:66                        
+ ------ ---------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------- 
+  Line   themes/ateg_theme/header.php                                          
+ ------ ---------------------------------------------------------------------- 
+  46     Parameter #1 $args of function wp_nav_menu expects array{menu?:       
+         int|string|WP_Term, menu_class?: string, menu_id?: string,            
+         container?: string, container_class?: string, container_id?: string,  
+         container_aria_label?: string, fallback_cb?: (callable():             
+         mixed)|false, ...}, array{theme_location: 'primary', container:       
+         false, menu_class: 'site-nav__list', fallback_cb: false} given.       
+         🪪  argument.type                                                     
+         💡  Offset 'container' (string) does not accept type false.           
+         at web/app/themes/ateg_theme/header.php:46                            
+ ------ ---------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------- 
+  Line   themes/ateg_theme/inc/acf-options.php                      
+ ------ ----------------------------------------------------------- 
+  19     Function ateg_reglages_id() has no return type specified.  
+         🪪  missingType.return                                     
+         at web/app/themes/ateg_theme/inc/acf-options.php:19        
+  37     Function ateg_option() has no return type specified.       
+         🪪  missingType.return                                     
+         at web/app/themes/ateg_theme/inc/acf-options.php:37        
+ ------ ----------------------------------------------------------- 
+
+ ------ -------------------------------------------------------------- 
+  Line   themes/ateg_theme/inc/theme-setup.php                         
+ ------ -------------------------------------------------------------- 
+  18     Function yoga_setup_theme() has no return type specified.     
+         🪪  missingType.return                                        
+         at web/app/themes/ateg_theme/inc/theme-setup.php:18           
+  42     Function yoga_enqueue_assets() has no return type specified.  
+         🪪  missingType.return                                        
+         at web/app/themes/ateg_theme/inc/theme-setup.php:42           
+  57     Parameter #4 $ver of function wp_enqueue_style expects        
+         bool|string|null, int<0, max>|false given.                    
+         🪪  argument.type                                             
+         at web/app/themes/ateg_theme/inc/theme-setup.php:57           
+ ------ -------------------------------------------------------------- 
+
+ [ERROR] Found 11 errors                                                        
+

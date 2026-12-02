@@ -1,13 +1,13 @@
 <?php
 /**
- * Lecture des réglages globaux du site (logo, coordonnées, réseaux, footer).
+ * Fournit l’accès aux réglages partagés du site enregistrés avec ACF.
  *
- * ACF gratuit n'a pas de « page d'options » : ces réglages sont stockés
- * dans une page WordPress privée dont le slug est « reglages-du-site ».
+ * @package ATEGTheme
+ * @since 1.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
@@ -17,14 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * qu'une fois par chargement de page, même si on appelle la fonction 20 fois.
  */
 function ateg_reglages_id() {
-    static $id = null;
+	static $id = null;
 
-    if ( null === $id ) {
-        $page = get_page_by_path( 'reglages-du-site' );
-        $id   = $page ? (int) $page->ID : 0;
-    }
+	if ( null === $id ) {
+		$page = get_page_by_path( 'reglages-du-site' );
+		$id   = $page ? (int) $page->ID : 0;
+	}
 
-    return $id;
+	return $id;
 }
 
 /**
@@ -35,15 +35,15 @@ function ateg_reglages_id() {
  * @param string $nom Nom (slug) du champ ACF.
  */
 function ateg_option( $nom ) {
-    if ( ! function_exists( 'get_field' ) ) {
-        return null;
-    }
+	if ( ! function_exists( 'get_field' ) ) {
+		return null;
+	}
 
-    $id = ateg_reglages_id();
-    if ( ! $id ) {
-        return null;
-    }
+	$id = ateg_reglages_id();
+	if ( ! $id ) {
+		return null;
+	}
 
-    // Pour une page « classique », get_field() attend l'ID de la page en 2e argument.
-    return get_field( $nom, $id );
+	// Pour une page « classique », get_field() attend l'ID de la page en 2e argument.
+	return get_field( $nom, $id );
 }

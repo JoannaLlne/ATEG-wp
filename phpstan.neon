@@ -1,0 +1,10 @@
+parameters:
+    level: 8
+    paths:
+        - web/app
+
+    excludePaths:
+        analyseAndScan:
+            - web/app/mu-plugins/bedrock-autoloader.php
+            - web/app/mu-plugins/bedrock-disallow-indexing/*
+            - web/app/plugins/advanced-custom-fields

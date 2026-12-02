@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="Bedrock WordPress Standards">
+    <description>Règles PHPCS pour projet WordPress Bedrock.</description>
+
+    <!-- Dossiers à analyser -->
+    <file>./web/app/themes/ateg_theme</file>
+    <file>./web/app/mu-plugins</file>
+
+    <!-- Exclusions -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/web/wp/*</exclude-pattern>
+    <exclude-pattern>*/web/app/plugins/*</exclude-pattern>
+    <exclude-pattern>*/web/app/mu-plugins/bedrock-disallow-indexing/*</exclude-pattern>
+    <exclude-pattern>*/web/app/mu-plugins/bedrock-autoloader.php</exclude-pattern>
+
+    <!-- Options -->
+    <arg value="sp"/>
+    <arg name="colors"/>
+    <arg name="extensions" value="php"/>
+    <arg name="parallel" value="8"/>
+
+    <!-- Version minimale de WordPress -->
+    <config name="minimum_wp_version" value="6.4"/>
+
+    <!-- Standard WordPress -->
+    <rule ref="WordPress">
+        <exclude name="WordPress.Files.FileName"/>
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+    </rule>
+</ruleset>
