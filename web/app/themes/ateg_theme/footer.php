@@ -96,7 +96,7 @@ $reseaux = array(
 			wp_nav_menu(
 				array(
 					'theme_location' => 'footer',
-					'container'      => false,
+					'container'      => '',
 					'menu_class'     => 'site-footer__menu',
 					'fallback_cb'    => false,
 					'depth'          => 1,
@@ -127,7 +127,7 @@ $reseaux = array(
 	</div>
 
 	<p class="site-footer__copyright">
-		Copyright © <?php echo esc_html( wp_date( 'Y' ) ); ?>
+        Copyright © <?php echo esc_html( wp_date( 'Y' ) ?: '' ); ?>
 		<?php if ( $footer_credit ) : ?>
 			· <?php echo esc_html( $footer_credit ); ?>
 		<?php endif; ?>

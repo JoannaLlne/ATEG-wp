@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * "static" garde le résultat en mémoire : la recherche en base ne se fait
  * qu'une fois par chargement de page, même si on appelle la fonction 20 fois.
  */
-function ateg_reglages_id() {
+function ateg_reglages_id(): int {
 	static $id = null;
 
 	if ( null === $id ) {
@@ -34,7 +34,7 @@ function ateg_reglages_id() {
  *
  * @param string $nom Nom (slug) du champ ACF.
  */
-function ateg_option( $nom ) {
+function ateg_option( string $nom ): mixed {
 	if ( ! function_exists( 'get_field' ) ) {
 		return null;
 	}

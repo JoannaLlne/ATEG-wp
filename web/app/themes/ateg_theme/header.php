@@ -40,12 +40,12 @@ $bouton_header = ateg_option( 'header_bouton' );
 	</a>
 
 	<!-- Menu principal : géré dans Apparence → Menus -->
-	<nav class="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'yogatheme' ); ?>">
+	<nav class="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'ateg_theme' ); ?>">
 		<?php
 		wp_nav_menu(
 			array(
 				'theme_location' => 'primary',
-				'container'      => false,
+				'container'      => '',
 				'menu_class'     => 'site-nav__list',
 				'fallback_cb'    => false,
 			)
