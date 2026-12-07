@@ -47,11 +47,13 @@
     "wpackagist-plugin/advanced-custom-fields": "*"
   },
   "require-dev": {
+    "fsylum/rector-wordpress": "^1.2",
     "laravel/pint": "^1.0",
     "pestphp/pest": "^4.0",
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.3",
     "phpunit/phpunit": "^12.3.5",
+    "rector/rector": "^2.9",
     "szepeviktor/phpstan-wordpress": "^2.0",
     "wp-coding-standards/wpcs": "^3.4"
   },
@@ -89,6 +91,8 @@
     "test": "pest",
     "code-style": "vendor/bin/phpcs",
     "code-style-fix" : "vendor/bin/phpcbf",
-    "static-analysis": "vendor/bin/phpstan analyse --memory-limit=512M"
+    "static-analysis": "vendor/bin/phpstan analyse --memory-limit=512M",
+    "rector-dry-run": "vendor/bin/rector process --dry-run",
+    "rector": "vendor/bin/rector process"
   }
 }

@@ -23,14 +23,14 @@ function ateg_setup_theme() : void {
 	add_theme_support( 'post-thumbnails' );
 
 	// Génère du HTML5 moderne pour certains éléments natifs.
-	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
 
 	// Emplacements de menus : les clientes y affecteront leurs menus dans l'admin.
 	register_nav_menus(
-		array(
+		[
 			'primary' => __( 'Menu principal (en-tête)', 'ateg_theme' ),
 			'footer'  => __( 'Menu du pied de page', 'ateg_theme' ),
-		)
+		]
 	);
 }
 add_action( 'after_setup_theme', 'ateg_setup_theme' );
@@ -44,7 +44,7 @@ function yoga_enqueue_assets() : void {
 	wp_enqueue_style(
 		'yoga-style',
 		get_stylesheet_uri(),
-		array(),
+		[],
 		wp_get_theme()->get( 'Version' )
 	);
 
@@ -56,7 +56,7 @@ function yoga_enqueue_assets() : void {
 	wp_enqueue_style(
 		'yoga-main',
 		get_theme_file_uri( $chemin_css ),
-		array( 'yoga-style' ),
+		[ 'yoga-style' ],
         $css_version
 	);
 }

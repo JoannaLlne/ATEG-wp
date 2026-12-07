@@ -25,11 +25,11 @@ if ( ! $button_text ) {
 }
 $footer_credit = ateg_option( 'footer_credit' );
 
-$reseaux = array(
+$reseaux = [
 	'instagram' => 'Instagram',
 	'facebook'  => 'Facebook',
 	'linkedin'  => 'LinkedIn',
-);
+];
 ?>
 
 <footer class="site-footer">
@@ -43,7 +43,7 @@ $reseaux = array(
 						(int) $logo_id,
 						'medium',
 						false,
-						array( 'alt' => get_bloginfo( 'name' ) )
+						[ 'alt' => get_bloginfo( 'name' ) ]
 					);
 				} else {
 					echo esc_html( get_bloginfo( 'name' ) );
@@ -94,13 +94,13 @@ $reseaux = array(
 			<h2>Menu</h2>
 			<?php
 			wp_nav_menu(
-				array(
+				[
 					'theme_location' => 'footer',
 					'container'      => '',
 					'menu_class'     => 'site-footer__menu',
 					'fallback_cb'    => false,
 					'depth'          => 1,
-				)
+				]
 			);
 			?>
 		</nav>

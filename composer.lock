@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "64420333c096504b33707c860adaa7ae",
+    "content-hash": "8b9e88fefc52f2ccc36a72db3e273222",
     "packages": [
         {
             "name": "composer/installers",
@@ -1616,6 +1616,66 @@
             ],
             "time": "2026-11-09T23:30:17+00:00",
             "published-time": "2026-11-09T23:32:45+00:00"
+        },
+        {
+            "name": "fsylum/rector-wordpress",
+            "version": "1.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/fsylum/rector-wordpress.git",
+                "reference": "9c7181fdf351e842ff579c5ddaa71cfc5d1cde1e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/fsylum/rector-wordpress/zipball/9c7181fdf351e842ff579c5ddaa71cfc5d1cde1e",
+                "reference": "9c7181fdf351e842ff579c5ddaa71cfc5d1cde1e",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.2",
+                "php-stubs/wordpress-stubs": "^7.1",
+                "rector/rector": "^2.6",
+                "webmozart/assert": "^1.11 || ^2.0"
+            },
+            "require-dev": {
+                "ergebnis/composer-normalize": "^2.59",
+                "laravel/pint": "^1.30.4",
+                "phpstan/extension-installer": "^1.4.4",
+                "phpstan/phpstan": "^2.4",
+                "phpstan/phpstan-strict-rules": "^2.1",
+                "phpstan/phpstan-webmozart-assert": "^2.0.1",
+                "phpunit/phpunit": "^11.5"
+            },
+            "type": "rector-extension",
+            "extra": {
+                "composer-normalize": {
+                    "indent-size": 4,
+                    "indent-style": "space"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Fsylum\\RectorWordPress\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Rector upgrades rules for WordPress",
+            "keywords": [
+                "dev",
+                "rector",
+                "refactoring",
+                "upgrade",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/fsylum/rector-wordpress/issues",
+                "source": "https://github.com/fsylum/rector-wordpress/tree/1.2.0"
+            },
+            "time": "2026-12-05T14:03:36+00:00",
+            "published-time": "2026-12-05T14:05:16+00:00"
         },
         {
             "name": "jean85/pretty-package-versions",
@@ -3753,6 +3813,64 @@
             },
             "time": "2021-10-29T13:26:27+00:00",
             "published-time": "2021-10-29T13:27:19+00:00"
+        },
+        {
+            "name": "rector/rector",
+            "version": "2.9.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rectorphp/rector.git",
+                "reference": "8a06053cae42915224f9357566162ccb1076001a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/8a06053cae42915224f9357566162ccb1076001a",
+                "reference": "8a06053cae42915224f9357566162ccb1076001a",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4|^8.0",
+                "phpstan/phpstan": "^2.3.5"
+            },
+            "conflict": {
+                "rector/rector-doctrine": "*",
+                "rector/rector-downgrade-php": "*",
+                "rector/rector-phpunit": "*",
+                "rector/rector-symfony": "*"
+            },
+            "bin": [
+                "bin/rector"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Instant Upgrade and Automated Refactoring of any PHP code",
+            "homepage": "https://getrector.com/",
+            "keywords": [
+                "automation",
+                "dev",
+                "migration",
+                "refactoring"
+            ],
+            "support": {
+                "issues": "https://github.com/rectorphp/rector/issues",
+                "source": "https://github.com/rectorphp/rector/tree/2.9.2"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tomasvotruba",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-24T23:34:02+00:00",
+            "published-time": "2026-11-24T23:34:08+00:00"
         },
         {
             "name": "sebastian/cli-parser",

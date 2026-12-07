@@ -13,7 +13,7 @@ get_header();
 $get_field_or_default = static function ( $field, $fallback ) {
 	$value = get_field( $field );
 
-	return $value ? $value : $fallback;
+	return $value ?: $fallback;
 };
 
 $hero_kicker          = $get_field_or_default( 'hero_kicker', 'YOUR EXPAT PARTNER IN FRANCE' );
@@ -37,28 +37,28 @@ $services_intro   = $get_field_or_default( 'services_intro', 'We’re here to he
 $services_button_label = $get_field_or_default( 'services_button_label', 'DISCOVER OUR SERVICES' );
 $services_button_url   = $get_field_or_default( 'services_button_url', '#services' );
 
-$services = array(
-	array(
+$services = [
+	[
 		'icon'  => '▣',
 		'title' => $get_field_or_default( 'service_visa_title', 'VISA & RESIDENCE' ),
 		'text'  => $get_field_or_default( 'service_visa_text', 'We help you with your visa application and residence permit process.' ),
-	),
-	array(
+	],
+	[
 		'icon'  => '⌂',
 		'title' => $get_field_or_default( 'service_daily_title', 'DAILY LIFE' ),
 		'text'  => $get_field_or_default( 'service_daily_text', 'From bank accounts to utilities, we guide you through the practicalities.' ),
-	),
-	array(
+	],
+	[
 		'icon'  => '♟',
 		'title' => $get_field_or_default( 'service_family_title', 'FAMILY' ),
 		'text'  => $get_field_or_default( 'service_family_text', 'Support for your family, from schools to healthcare and beyond.' ),
-	),
-	array(
+	],
+	[
 		'icon'  => '◎',
 		'title' => $get_field_or_default( 'service_translation_title', 'TRANSLATIONS' ),
 		'text'  => $get_field_or_default( 'service_translation_text', 'We offer guided translations of documents and other requests.' ),
-	),
-);
+	],
+];
 
 $about_eyebrow      = $get_field_or_default( 'about_eyebrow', 'ABOUT US' );
 $about_title        = $get_field_or_default( 'about_title', 'Hi, we’re Zoe & Vicky!' );
@@ -109,10 +109,10 @@ $contact_url     = $get_field_or_default( 'contact_button_url', home_url( '/cont
 							(int) $hero_image_id,
 							'large',
 							false,
-							array(
+							[
 								'class'   => 'home-hero__image',
 								'loading' => 'eager',
-							)
+							]
 						);
 					}
 					?>
@@ -190,7 +190,7 @@ $contact_url     = $get_field_or_default( 'contact_button_url', home_url( '/cont
 							(int) $about_image_id,
 							'large',
 							false,
-							array( 'class' => 'home-about__image' )
+							[ 'class' => 'home-about__image' ]
 						);
 					}
 					?>

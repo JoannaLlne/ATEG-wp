@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Point d’entrée du thème Ask the Expat Girls.
  *

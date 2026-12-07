@@ -31,7 +31,7 @@ $bouton_header = ateg_option( 'header_bouton' );
 				$logo_id,
 				'medium',
 				false,
-				array( 'alt' => get_bloginfo( 'name' ) )
+				[ 'alt' => get_bloginfo( 'name' ) ]
 			);
 			?>
 		<?php else : ?>
@@ -43,12 +43,12 @@ $bouton_header = ateg_option( 'header_bouton' );
 	<nav class="site-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'ateg_theme' ); ?>">
 		<?php
 		wp_nav_menu(
-			array(
+			[
 				'theme_location' => 'primary',
 				'container'      => '',
 				'menu_class'     => 'site-nav__list',
 				'fallback_cb'    => false,
-			)
+			]
 		);
 		?>
 	</nav>
