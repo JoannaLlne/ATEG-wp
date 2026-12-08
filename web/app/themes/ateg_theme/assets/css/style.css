@@ -1,3 +1,7 @@
+body {
+    background: #fff1f2;
+}
+
 .site-header {
     position: relative;
     z-index: 20;
