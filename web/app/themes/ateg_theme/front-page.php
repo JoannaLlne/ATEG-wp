@@ -25,6 +25,12 @@ $hero_secondary_label = $get_field_or_default( 'hero_secondary_label', 'Contact'
 $hero_secondary_url   = $get_field_or_default( 'hero_secondary_url', '#contact' );
 $hero_image_id        = get_field( 'hero_image' );
 
+// Background image section
+$contact_background_id = get_field( 'contact_background_image' );
+$contact_background_url = $contact_background_id
+        ? wp_get_attachment_image_url( (int) $contact_background_id, 'full' )
+        : '';
+
 $newsletter_title       = $get_field_or_default( 'home_newsletter_title', 'NEWSLETTER' );
 $newsletter_text        = $get_field_or_default( 'home_newsletter_text', 'Get practical visa updates, moving to France tips, French admin guidance and exclusive resources — straight to your inbox! Sign up to our Newsletter for FREE today.' );
 $newsletter_placeholder = $get_field_or_default( 'home_newsletter_placeholder', 'Your email address' );
@@ -215,7 +221,12 @@ $contact_url     = $get_field_or_default( 'contact_button_url', home_url( '/cont
 			</div>
 		</section>
 
-		<section class="home-contact">
+        <section
+                class="home-contact"
+                <?php if ( $contact_background_url ) : ?>
+                    style="--home-contact-image: url('<?php echo esc_url( $contact_background_url ); ?>')"
+                <?php endif; ?>
+        >
 			<div class="home-contact__inner">
 				<p class="home-contact__eyebrow">
 					<?php echo esc_html( $contact_eyebrow ); ?>
