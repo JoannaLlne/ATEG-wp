@@ -1,19 +1,22 @@
 <?php
+declare(strict_types=1);
 
 /**
- * functions.php : point d'entrée du thème yogatheme.
+ * Point d’entrée du thème Ask the Expat Girls.
  *
- * Ce fichier ne contient presque pas de code : il charge les fichiers du
- * dossier inc/, chacun ayant un rôle précis (réglages du thème, ACF...).
+ * Charge les réglages du thème et les fonctions liées à ACF.
+ *
+ * @package ATEGTheme
+ * @since 1.0.0
  */
 
 // Sécurité : on bloque l'accès direct au fichier (hors WordPress).
-if (!defined('ABSPATH')) {
-    exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
 // Configuration de base : menus, styles, fonctionnalités du thème.
-require_once get_theme_file_path('inc/theme-setup.php');
+require_once get_theme_file_path( 'inc/theme-setup.php' );
 
 // Page d'options ACF « Réglages du site » et fonction yoga_option().
-require_once get_theme_file_path('inc/acf-options.php');
+require_once get_theme_file_path( 'inc/acf-options.php' );

@@ -9,6 +9,10 @@ web/app/uploads/*
 !web/app/uploads/.gitkeep
 web/app/cache/*
 
+/.idea/
+.idea/
+.DS_Store
+
 # WordPress
 web/wp
 web/.htaccess
