@@ -36,3 +36,10 @@ phpunit.xml
 
 # WP-CLI
 wp-cli.local.yml
+
+# SonarQube scanner working directory and cache
+/.scannerwork/
+/.sonar/
+
+# PHPStan local override (the shared config is phpstan.dist.neon)
+/phpstan.neon

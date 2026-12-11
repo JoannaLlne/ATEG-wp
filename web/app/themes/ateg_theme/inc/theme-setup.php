@@ -61,3 +61,52 @@ function yoga_enqueue_assets() : void {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'yoga_enqueue_assets' );
+
+/**
+ * Charge les ressources visuelles de la page Services uniquement si nécessaire.
+ */
+function ateg_enqueue_services_assets() : void {
+    if ( ! is_singular() ) {
+        return;
+    }
+
+    $page = get_post();
+
+    if ( ! $page || ! has_shortcode( $page->post_content, 'atg_services_page' ) ) {
+        return;
+    }
+
+    $css_path = 'assets/css/services.css';
+    $css_file = get_theme_file_path( $css_path );
+    $css_version = file_exists( $css_file ) ? (string) filemtime( $css_file ) : wp_get_theme()->get( 'Version' );
+
+    wp_enqueue_style(
+        'ateg-services-page',
+        get_theme_file_uri( $css_path ),
+        array( 'yoga-main' ),
+        $css_version
+    );
+
+    $js_path = 'assets/js/services.js';
+    $js_file = get_theme_file_path( $js_path );
+    $js_version = file_exists( $js_file ) ? (string) filemtime( $js_file ) : wp_get_theme()->get( 'Version' );
+
+    wp_enqueue_script(
+        'ateg-services-page',
+        get_theme_file_uri( $js_path ),
+        array(),
+        $js_version,
+        true
+    );
+
+    wp_localize_script(
+        'ateg-services-page',
+        'atgServicesText',
+        array(
+            'oneService'   => 'service available',
+            'manyServices' => 'services available',
+        )
+    );
+}
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_services_assets' );
+
