@@ -78,6 +78,17 @@ function ateg_enqueue_assets() {
             (string) filemtime( get_theme_file_path( $home_path ) )
         );
     }
+
+    if ( is_page( 'about' ) ) {
+        $about_path = 'assets/css/about.css';
+
+        wp_enqueue_style(
+            'ateg-about',
+            get_theme_file_uri( $about_path ),
+            array( 'ateg-base' ),
+            (string) filemtime( get_theme_file_path( $about_path ) )
+        );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_assets' );
 
