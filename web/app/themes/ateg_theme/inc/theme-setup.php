@@ -31,25 +31,52 @@ function yoga_setup_theme() {
 add_action( 'after_setup_theme', 'yoga_setup_theme' );
 
 /**
- * Charge les feuilles de style sur le site public.
+ * Point de chargement des feuilles CSS
  * Branché sur "wp_enqueue_scripts" (équivalent d'Encore / asset() dans Twig).
  */
-function yoga_enqueue_assets() {
-    // style.css : celui qui contient l'en-tête d'identification du thème.
+function ateg_enqueue_assets() {
     wp_enqueue_style(
-        'yoga-style',
-        get_stylesheet_uri(),
+        'ateg-fonts',
+        'https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap',
         array(),
-        wp_get_theme()->get( 'Version' )
+        null
     );
 
-    // CSS repris de Symfony : ADAPTE le chemin au vrai nom de ton fichier dans assets/.
-    $chemin_css = 'assets/css/style.css';
+    $base_path = 'assets/css/base.css';
+
     wp_enqueue_style(
-        'yoga-main',
-        get_theme_file_uri( $chemin_css ),
-        array( 'yoga-style' ),
-        filemtime( get_theme_file_path( $chemin_css ) )
+        'ateg-base',
+        get_theme_file_uri( $base_path ),
+        array( 'ateg-fonts' ),
+        (string) filemtime( get_theme_file_path( $base_path ) )
     );
+
+    $menu_path = 'assets/js/menu.js';
+
+    wp_enqueue_script(
+        'ateg-menu',
+        get_theme_file_uri( $menu_path ),
+        array(),
+        (string) filemtime( get_theme_file_path( $menu_path ) ),
+        true
+    );
+
+    if ( is_front_page() ) {
+        wp_enqueue_style(
+            'ateg-icons',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css',
+            array(),
+            '7.3.1'
+        );
+
+        $home_path = 'assets/css/home.css';
+
+        wp_enqueue_style(
+            'ateg-home',
+            get_theme_file_uri( $home_path ),
+            array( 'ateg-base', 'ateg-icons' ),
+            (string) filemtime( get_theme_file_path( $home_path ) )
+        );
+    }
 }
-add_action( 'wp_enqueue_scripts', 'yoga_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_assets' );

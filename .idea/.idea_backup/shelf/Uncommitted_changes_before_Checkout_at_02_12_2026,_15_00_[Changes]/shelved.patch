@@ -1,0 +1,291 @@
+Index: composer.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>{\n  \"name\": \"roots/bedrock\",\n  \"type\": \"project\",\n  \"license\": \"MIT\",\n  \"description\": \"WordPress boilerplate with Composer, easier configuration, and an improved folder structure\",\n  \"homepage\": \"https://roots.io/bedrock/\",\n  \"authors\": [\n    {\n      \"name\": \"Scott Walkinshaw\",\n      \"email\": \"scott.walkinshaw@gmail.com\",\n      \"homepage\": \"https://github.com/swalkinshaw\"\n    },\n    {\n      \"name\": \"Ben Word\",\n      \"email\": \"ben@benword.com\",\n      \"homepage\": \"https://github.com/retlehs\"\n    }\n  ],\n  \"keywords\": [\n    \"bedrock\", \"composer\", \"roots\", \"wordpress-composer\", \"wordpress\", \"wp-composer\", \"wp-config\", \"wp\"\n  ],\n  \"support\": {\n    \"issues\": \"https://github.com/roots/bedrock/issues\",\n    \"forum\": \"https://discourse.roots.io/category/bedrock\"\n  },\n  \"repositories\": [\n    {\n      \"name\": \"wp-packages\",\n      \"type\": \"composer\",\n      \"url\": \"https://repo.wp-packages.org/\"\n    },\n    {\n      \"type\": \"composer\",\n      \"url\": \"https://wpackagist.org/\"\n    }\n  ],\n  \"require\": {\n    \"php\": \">=8.3\",\n    \"composer/installers\": \"^2.0\",\n    \"oscarotero/env\": \"^2.0\",\n    \"roots/bedrock-autoloader\": \"^1.0\",\n    \"roots/bedrock-disallow-indexing\": \"^2.0\",\n    \"roots/wordpress\": \"7.1.5\",\n    \"roots/wp-config\": \"^1.0\",\n    \"vlucas/phpdotenv\": \"^5.0\",\n    \"wp-theme/twentytwentyfive\": \"^1.0\",\n    \"wpackagist-plugin/advanced-custom-fields\": \"*\"\n  },\n  \"require-dev\": {\n    \"laravel/pint\": \"^1.0\",\n    \"pestphp/pest\": \"^4.0\",\n    \"phpunit/phpunit\": \"^12.3.5\"\n  },\n  \"config\": {\n    \"optimize-autoloader\": true,\n    \"preferred-install\": \"dist\",\n    \"allow-plugins\": {\n      \"composer/installers\": true,\n      \"roots/wordpress-core-installer\": true,\n      \"pestphp/pest-plugin\": true\n    },\n    \"sort-packages\": true\n  },\n  \"minimum-stability\": \"dev\",\n  \"prefer-stable\": true,\n  \"extra\": {\n    \"installer-paths\": {\n      \"web/app/mu-plugins/{$name}/\": [\n        \"type:wordpress-muplugin\"\n      ],\n      \"web/app/plugins/{$name}/\": [\n        \"type:wordpress-plugin\"\n      ],\n      \"web/app/themes/{$name}/\": [\n        \"type:wordpress-theme\"\n      ]\n    },\n    \"wordpress-install-dir\": \"web/wp\"\n  },\n  \"scripts\": {\n    \"lint\": \"pint --test\",\n    \"lint:fix\": \"pint\",\n    \"test\": \"pest\"\n  }\n}\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/composer.json b/composer.json
+--- a/composer.json	(revision f3fe5da4b2f3c7ad8b22405fa928af7fe473759b)
++++ b/composer.json	(date 1796219699166)
+@@ -56,8 +56,9 @@
+     "preferred-install": "dist",
+     "allow-plugins": {
+       "composer/installers": true,
+-      "roots/wordpress-core-installer": true,
+-      "pestphp/pest-plugin": true
++      "dealerdirect/phpcodesniffer-composer-installer": true,
++      "pestphp/pest-plugin": true,
++      "roots/wordpress-core-installer": true
+     },
+     "sort-packages": true
+   },
+Index: phpcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/phpcs.xml b/phpcs.xml
+new file mode 100644
+--- /dev/null	(date 1796219259097)
++++ b/phpcs.xml	(date 1796219259097)
+@@ -0,0 +1,29 @@
++<?xml version="1.0"?>
++<ruleset name="Bedrock WordPress Standards">
++    <description>Règles PHPCS pour projet WordPress Bedrock.</description>
++
++    <!-- Dossiers à analyser -->
++    <file>./web/app/themes/ton-theme</file>
++    <file>./web/app/mu-plugins</file>
++
++    <!-- Exclusions -->
++    <exclude-pattern>*/vendor/*</exclude-pattern>
++    <exclude-pattern>*/node_modules/*</exclude-pattern>
++    <exclude-pattern>*/web/wp/*</exclude-pattern>
++    <exclude-pattern>*/web/app/plugins/*</exclude-pattern>
++
++    <!-- Options -->
++    <arg value="sp"/>
++    <arg name="colors"/>
++    <arg name="extensions" value="php"/>
++    <arg name="parallel" value="8"/>
++
++    <!-- Version minimale de WordPress -->
++    <config name="minimum_wp_version" value="6.4"/>
++
++    <!-- Standard WordPress -->
++    <rule ref="WordPress">
++        <exclude name="WordPress.Files.FileName"/>
++        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
++    </rule>
++</ruleset>
+Index: .idea/php.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"LaravelPint\">\n    <laravel_pint_settings>\n      <LaravelPintConfiguration tool_path=\"$PROJECT_DIR$/vendor/bin/pint\" />\n      <laravel_pint_by_interpreter asDefaultInterpreter=\"true\" interpreter_id=\"da0a5dcf-320c-4b72-9dfa-ec1baa6d7077\" tool_path=\"$PROJECT_DIR$/vendor/bin/pint\">\n        <option name=\"timeout\" value=\"30000\" />\n      </laravel_pint_by_interpreter>\n    </laravel_pint_settings>\n  </component>\n  <component name=\"LaravelPintOptionsConfiguration\">\n    <option name=\"pintJsonPath\" value=\"$PROJECT_DIR$/pint.json\" />\n  </component>\n  <component name=\"MessDetectorOptionsConfiguration\">\n    <option name=\"transferred\" value=\"true\" />\n  </component>\n  <component name=\"PHPCSFixerOptionsConfiguration\">\n    <option name=\"transferred\" value=\"true\" />\n  </component>\n  <component name=\"PHPCodeSnifferOptionsConfiguration\">\n    <option name=\"highlightLevel\" value=\"WARNING\" />\n    <option name=\"transferred\" value=\"true\" />\n  </component>\n  <component name=\"PhpIncludePathManager\">\n    <include_path>\n      <path value=\"$PROJECT_DIR$/vendor/brianium/paratest\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/comparator\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/global-state\" />\n      <path value=\"$PROJECT_DIR$/vendor/doctrine/deprecations\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpoption/phpoption\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/complexity\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/diff\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/object-enumerator\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/object-reflector\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/type\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/version\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/recursion-context\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/lines-of-code\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/exporter\" />\n      <path value=\"$PROJECT_DIR$/vendor/ta-tikoma/phpunit-architecture-test\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/cli-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/environment\" />\n      <path value=\"$PROJECT_DIR$/vendor/nunomaduro/collision\" />\n      <path value=\"$PROJECT_DIR$/vendor/oscarotero/env\" />\n      <path value=\"$PROJECT_DIR$/vendor/webmozart/assert\" />\n      <path value=\"$PROJECT_DIR$/vendor/nunomaduro/termwind\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/reflection-docblock\" />\n      <path value=\"$PROJECT_DIR$/vendor/graham-campbell/result-type\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/reflection-common\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/type-resolver\" />\n      <path value=\"$PROJECT_DIR$/vendor/composer\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/container\" />\n      <path value=\"$PROJECT_DIR$/vendor/filp/whoops\" />\n      <path value=\"$PROJECT_DIR$/vendor/fidry/cpu-core-counter\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/log\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/simple-cache\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/wp-config\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/wordpress-core-installer\" />\n      <path value=\"$PROJECT_DIR$/vendor/nikic/php-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/bedrock-autoloader\" />\n      <path value=\"$PROJECT_DIR$/vendor/vlucas/phpdotenv\" />\n      <path value=\"$PROJECT_DIR$/vendor/laravel/pint\" />\n      <path value=\"$PROJECT_DIR$/vendor/jean85/pretty-package-versions\" />\n      <path value=\"$PROJECT_DIR$/vendor/staabm/side-effects-detector\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-profanity\" />\n      <path value=\"$PROJECT_DIR$/vendor/myclabs/deep-copy\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin\" />\n      <path value=\"$PROJECT_DIR$/vendor/phar-io/manifest\" />\n      <path value=\"$PROJECT_DIR$/vendor/phar-io/version\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-mutate\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-arch\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/phpunit\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-text-template\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpstan/phpdoc-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-timer\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-file-iterator\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-php80\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-code-coverage\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-invoker\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/finder\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-php85\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-ctype\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-intl-normalizer\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/service-contracts\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/process\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/string\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/deprecation-contracts\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-intl-grapheme\" />\n      <path value=\"$PROJECT_DIR$/vendor/theseer/tokenizer\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/console\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-mbstring\" />\n    </include_path>\n  </component>\n  <component name=\"PhpProjectSharedConfiguration\" php_language_level=\"8.3\" />\n  <component name=\"PhpStanOptionsConfiguration\">\n    <option name=\"transferred\" value=\"true\" />\n  </component>\n  <component name=\"PhpUnit\">\n    <phpunit_settings>\n      <PhpUnitSettings configuration_file_path=\"$PROJECT_DIR$/phpunit.xml.dist\" custom_loader_path=\"$PROJECT_DIR$/vendor/autoload.php\" paratest_path=\"$PROJECT_DIR$/vendor/bin/paratest_for_phpstorm\" use_configuration_file=\"true\" />\n    </phpunit_settings>\n  </component>\n  <component name=\"PsalmOptionsConfiguration\">\n    <option name=\"transferred\" value=\"true\" />\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/php.xml b/.idea/php.xml
+--- a/.idea/php.xml	(revision f3fe5da4b2f3c7ad8b22405fa928af7fe473759b)
++++ b/.idea/php.xml	(date 1796219701285)
+@@ -18,8 +18,16 @@
+     <option name="transferred" value="true" />
+   </component>
+   <component name="PHPCodeSnifferOptionsConfiguration">
++    <option name="codingStandard" value="WordPress" />
+     <option name="highlightLevel" value="WARNING" />
++    <option name="installedPaths" value="$PROJECT_DIR$/vendor/wp-coding-standards/wpcs" />
++    <option name="useInstalledPaths" value="true" />
+     <option name="transferred" value="true" />
++  </component>
++  <component name="PhpCodeSniffer">
++    <phpcs_settings>
++      <PhpCSConfiguration beautifier_path="$PROJECT_DIR$/vendor/bin/phpcbf" tool_path="$PROJECT_DIR$/vendor/bin/phpcs" />
++    </phpcs_settings>
+   </component>
+   <component name="PhpIncludePathManager">
+     <include_path>
+Index: .idea/inspectionProfiles/Project_Default.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><component name=\"InspectionProjectProfileManager\">\n  <profile version=\"1.0\">\n    <option name=\"myName\" value=\"Project Default\" />\n    <inspection_tool class=\"LaravelPintValidationInspection\" enabled=\"true\" level=\"WEAK WARNING\" enabled_by_default=\"true\" />\n  </profile>\n</component>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/inspectionProfiles/Project_Default.xml b/.idea/inspectionProfiles/Project_Default.xml
+--- a/.idea/inspectionProfiles/Project_Default.xml	(revision f3fe5da4b2f3c7ad8b22405fa928af7fe473759b)
++++ b/.idea/inspectionProfiles/Project_Default.xml	(date 1796219193325)
+@@ -2,5 +2,6 @@
+   <profile version="1.0">
+     <option name="myName" value="Project Default" />
+     <inspection_tool class="LaravelPintValidationInspection" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
++    <inspection_tool class="PhpCSValidationInspection" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+   </profile>
+ </component>
+\ No newline at end of file
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project version=\"4\">\n  <component name=\"AutoImportSettings\">\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\n  </component>\n  <component name=\"ChangeListManager\">\n    <list default=\"true\" id=\"f3a841f5-233d-4732-b091-12071a298b0a\" name=\"Changes\" comment=\"feat: create home page with header, footer, index with ACF option\">\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php\" afterDir=\"false\" />\n      <change beforePath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php\" afterDir=\"false\" />\n    </list>\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\n  </component>\n  <component name=\"ComposerConfigs\">\n    <option name=\"configs\">\n      <option value=\"$PROJECT_DIR$/web/wp/wp-includes/sodium_compat/composer.json\" />\n      <option value=\"$PROJECT_DIR$/web/app/mu-plugins/bedrock-disallow-indexing/composer.json\" />\n    </option>\n  </component>\n  <component name=\"ComposerSettings\" synchronizationState=\"SYNCHRONIZE\">\n    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>\n    <execution>\n      <executable path=\"composer\" />\n    </execution>\n  </component>\n  <component name=\"EmbeddingIndexingInfo\">\n    <option name=\"cachedIndexableFilesCount\" value=\"7121\" />\n  </component>\n  <component name=\"FileTemplateManagerImpl\">\n    <option name=\"RECENT_TEMPLATES\">\n      <list>\n        <option value=\"composer.json\" />\n        <option value=\"PHP File\" />\n        <option value=\"CSS File\" />\n      </list>\n    </option>\n  </component>\n  <component name=\"Git.Settings\">\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\n      <map>\n        <entry key=\"$PROJECT_DIR$\" value=\"main\" />\n      </map>\n    </option>\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\n  </component>\n  <component name=\"GitHubPullRequestSearchHistory\">{\n  &quot;lastFilter&quot;: {\n    &quot;state&quot;: &quot;OPEN&quot;,\n    &quot;assignee&quot;: &quot;JoannaLlne&quot;\n  }\n}</component>\n  <component name=\"GithubPullRequestsUISettings\">{\n  &quot;selectedUrlAndAccountId&quot;: {\n    &quot;url&quot;: &quot;https://github.com/JoannaLlne/ATEG-wp.git&quot;,\n    &quot;accountId&quot;: &quot;a5d32122-5597-44b7-be51-9ce35302db80&quot;\n  }\n}</component>\n  <component name=\"McpProjectServerCommands\">\n    <commands />\n    <urls />\n  </component>\n  <component name=\"NextEditCompletionFeaturesState\">\n    <decayedCancelled>\n      <entry key=\"MS100\" value=\"1.0\" />\n      <entry key=\"MS500\" value=\"1.0\" />\n      <entry key=\"S2\" value=\"1.0\" />\n      <entry key=\"S5\" value=\"1.0000000000000864\" />\n      <entry key=\"S10\" value=\"1.0000005048884795\" />\n      <entry key=\"S30\" value=\"1.0165434586751712\" />\n      <entry key=\"S60\" value=\"1.228557562202598\" />\n      <entry key=\"M2\" value=\"1.9703684992807098\" />\n      <entry key=\"M5\" value=\"4.284644291281709\" />\n      <entry key=\"M10\" value=\"7.123051161330298\" />\n      <entry key=\"M15\" value=\"8.869902020927029\" />\n      <entry key=\"M30\" value=\"11.758167001863015\" />\n      <entry key=\"H1\" value=\"17.72082949432891\" />\n      <entry key=\"H2\" value=\"30.273081777212493\" />\n      <entry key=\"H4\" value=\"46.99629468025084\" />\n      <entry key=\"D1\" value=\"112.43104966418831\" />\n      <entry key=\"W1\" value=\"149.04715765533982\" />\n    </decayedCancelled>\n    <decayedSelected>\n      <entry key=\"MS100\" value=\"0.0\" />\n      <entry key=\"MS500\" value=\"0.0\" />\n      <entry key=\"S2\" value=\"0.0\" />\n      <entry key=\"S5\" value=\"0.0\" />\n      <entry key=\"S10\" value=\"0.0\" />\n      <entry key=\"S30\" value=\"0.0\" />\n      <entry key=\"S60\" value=\"0.0\" />\n      <entry key=\"M2\" value=\"0.0\" />\n      <entry key=\"M5\" value=\"0.0\" />\n      <entry key=\"M10\" value=\"0.0\" />\n      <entry key=\"M15\" value=\"0.0\" />\n      <entry key=\"M30\" value=\"0.0\" />\n      <entry key=\"H1\" value=\"0.0\" />\n      <entry key=\"H2\" value=\"0.0\" />\n      <entry key=\"H4\" value=\"0.0\" />\n      <entry key=\"D1\" value=\"0.0\" />\n      <entry key=\"W1\" value=\"0.0\" />\n    </decayedSelected>\n    <decayedShown>\n      <entry key=\"MS100\" value=\"0.9526379980439373\" />\n      <entry key=\"MS500\" value=\"0.9903428719330246\" />\n      <entry key=\"S2\" value=\"0.9975769252644544\" />\n      <entry key=\"S5\" value=\"0.9990300646389895\" />\n      <entry key=\"S10\" value=\"0.9995154184423094\" />\n      <entry key=\"S30\" value=\"1.0163705688385487\" />\n      <entry key=\"S60\" value=\"1.2284025165144177\" />\n      <entry key=\"M2\" value=\"1.9701273436734226\" />\n      <entry key=\"M5\" value=\"4.283204682240937\" />\n      <entry key=\"M10\" value=\"7.1205365615807725\" />\n      <entry key=\"M15\" value=\"8.867328529753461\" />\n      <entry key=\"M30\" value=\"11.756180365084068\" />\n      <entry key=\"H1\" value=\"17.719569695049433\" />\n      <entry key=\"H2\" value=\"30.272345930054186\" />\n      <entry key=\"H4\" value=\"46.99588566817196\" />\n      <entry key=\"D1\" value=\"112.43097129197074\" />\n      <entry key=\"W1\" value=\"149.04714598960157\" />\n    </decayedShown>\n  </component>\n  <component name=\"PhpWorkspaceProjectConfiguration\" interpreter_name=\"/opt/homebrew/Cellar/php/8.5.8/bin/php\">\n    <include_path>\n      <path value=\"$PROJECT_DIR$/vendor/brianium/paratest\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/comparator\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/global-state\" />\n      <path value=\"$PROJECT_DIR$/vendor/doctrine/deprecations\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpoption/phpoption\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/complexity\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/diff\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/object-enumerator\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/object-reflector\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/type\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/version\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/recursion-context\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/lines-of-code\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/exporter\" />\n      <path value=\"$PROJECT_DIR$/vendor/ta-tikoma/phpunit-architecture-test\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/cli-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/sebastian/environment\" />\n      <path value=\"$PROJECT_DIR$/vendor/nunomaduro/collision\" />\n      <path value=\"$PROJECT_DIR$/vendor/oscarotero/env\" />\n      <path value=\"$PROJECT_DIR$/vendor/webmozart/assert\" />\n      <path value=\"$PROJECT_DIR$/vendor/nunomaduro/termwind\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/reflection-docblock\" />\n      <path value=\"$PROJECT_DIR$/vendor/graham-campbell/result-type\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/reflection-common\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpdocumentor/type-resolver\" />\n      <path value=\"$PROJECT_DIR$/vendor/composer\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/container\" />\n      <path value=\"$PROJECT_DIR$/vendor/filp/whoops\" />\n      <path value=\"$PROJECT_DIR$/vendor/fidry/cpu-core-counter\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/log\" />\n      <path value=\"$PROJECT_DIR$/vendor/psr/simple-cache\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/wp-config\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/wordpress-core-installer\" />\n      <path value=\"$PROJECT_DIR$/vendor/nikic/php-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/roots/bedrock-autoloader\" />\n      <path value=\"$PROJECT_DIR$/vendor/vlucas/phpdotenv\" />\n      <path value=\"$PROJECT_DIR$/vendor/laravel/pint\" />\n      <path value=\"$PROJECT_DIR$/vendor/jean85/pretty-package-versions\" />\n      <path value=\"$PROJECT_DIR$/vendor/staabm/side-effects-detector\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-profanity\" />\n      <path value=\"$PROJECT_DIR$/vendor/myclabs/deep-copy\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin\" />\n      <path value=\"$PROJECT_DIR$/vendor/phar-io/manifest\" />\n      <path value=\"$PROJECT_DIR$/vendor/phar-io/version\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-mutate\" />\n      <path value=\"$PROJECT_DIR$/vendor/pestphp/pest-plugin-arch\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/phpunit\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-text-template\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpstan/phpdoc-parser\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-timer\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-file-iterator\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-php80\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-code-coverage\" />\n      <path value=\"$PROJECT_DIR$/vendor/phpunit/php-invoker\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/finder\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-php85\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-ctype\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-intl-normalizer\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/service-contracts\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/process\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/string\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/deprecation-contracts\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-intl-grapheme\" />\n      <path value=\"$PROJECT_DIR$/vendor/theseer/tokenizer\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/console\" />\n      <path value=\"$PROJECT_DIR$/vendor/symfony/polyfill-mbstring\" />\n    </include_path>\n  </component>\n  <component name=\"ProjectColorInfo\">{\n  &quot;associatedIndex&quot;: 5\n}</component>\n  <component name=\"ProjectId\" id=\"3MetaNMwcTVHnnulcjo5DhyusPn\" />\n  <component name=\"ProjectViewState\">\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\n    <option name=\"showLibraryContents\" value=\"true\" />\n  </component>\n  <component name=\"PropertiesComponent\"><![CDATA[{\n  \"keyToString\": {\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\n    \"RunOnceActivity.MCP Project settings loaded\": \"true\",\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\n    \"RunOnceActivity.git.unshallow\": \"true\",\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\n    \"git-widget-placeholder\": \"main\",\n    \"list.type.of.created.stylesheet\": \"CSS\",\n    \"node.js.detected.package.eslint\": \"true\",\n    \"node.js.detected.package.jshint\": \"true\",\n    \"node.js.detected.package.tslint\": \"true\",\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\n    \"node.js.selected.package.jshint\": \"\",\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\n    \"nodejs_package_manager_path\": \"npm\",\n    \"settings.editor.selected.configurable\": \"configurable.group.language\"\n  }\n}]]></component>\n  <component name=\"RecentsManager\">\n    <key name=\"MoveFile.RECENT_KEYS\">\n      <recent name=\"$PROJECT_DIR$/web/app/themes/ateg_theme\" />\n      <recent name=\"$PROJECT_DIR$/web\" />\n    </key>\n  </component>\n  <component name=\"RunManager\" selected=\"Pest.Main\">\n    <configuration name=\"Main\" type=\"PHPUnitRunConfigurationType\" factoryName=\"PHPUnit\">\n      <TestRunner configuration_file=\"$PROJECT_DIR$/phpunit.xml.dist\" scope=\"XML\" use_alternative_configuration_file=\"true\" />\n      <method v=\"2\" />\n    </configuration>\n    <configuration name=\"Main\" type=\"PestRunConfigurationType\">\n      <PestRunner configuration_file=\"$PROJECT_DIR$/phpunit.xml.dist\" scope=\"ConfigurationFile\" use_alternative_configuration_file=\"true\" />\n      <method v=\"2\" />\n    </configuration>\n  </component>\n  <component name=\"SharedIndexes\">\n    <attachedChunks>\n      <set>\n        <option value=\"bundled-php-predefined-a98d8de5180a-9522f28f0b20-com.jetbrains.php.sharedIndexes-PS-262.10968.76\" />\n      </set>\n    </attachedChunks>\n  </component>\n  <component name=\"TaskManager\">\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\n      <changelist id=\"f3a841f5-233d-4732-b091-12071a298b0a\" name=\"Changes\" comment=\"\" />\n      <created>1795722923946</created>\n      <option name=\"number\" value=\"Default\" />\n      <option name=\"presentableId\" value=\"Default\" />\n      <updated>1795722923946</updated>\n      <workItem from=\"1795722925054\" duration=\"2333000\" />\n      <workItem from=\"1795784733457\" duration=\"1567000\" />\n      <workItem from=\"1795786315753\" duration=\"369000\" />\n      <workItem from=\"1795796541097\" duration=\"322000\" />\n      <workItem from=\"1795796880945\" duration=\"1762000\" />\n      <workItem from=\"1796113958462\" duration=\"3000\" />\n      <workItem from=\"1796117993679\" duration=\"589000\" />\n      <workItem from=\"1796119531042\" duration=\"7654000\" />\n    </task>\n    <task id=\"LOCAL-00001\" summary=\"ajout .gitignore\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1795724199077</created>\n      <option name=\"number\" value=\"00001\" />\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1795724199077</updated>\n    </task>\n    <task id=\"LOCAL-00002\" summary=\"ajout .gitignore\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1795724632966</created>\n      <option name=\"number\" value=\"00002\" />\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1795724632966</updated>\n    </task>\n    <task id=\"LOCAL-00003\" summary=\"feat: create home page with header, footer, index with ACF option\">\n      <option name=\"closed\" value=\"true\" />\n      <created>1796204479582</created>\n      <option name=\"number\" value=\"00003\" />\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\n      <option name=\"project\" value=\"LOCAL\" />\n      <updated>1796204479582</updated>\n    </task>\n    <option name=\"localTasksCounter\" value=\"4\" />\n    <servers />\n  </component>\n  <component name=\"TypeScriptGeneratedFilesManager\">\n    <option name=\"version\" value=\"3\" />\n  </component>\n  <component name=\"Vcs.Log.Tabs.Properties\">\n    <option name=\"TAB_STATES\">\n      <map>\n        <entry key=\"MAIN\">\n          <value>\n            <State />\n          </value>\n        </entry>\n      </map>\n    </option>\n  </component>\n  <component name=\"VcsManagerConfiguration\">\n    <MESSAGE value=\"ajout .gitignore\" />\n    <MESSAGE value=\"feat: create home page with header, footer, index with ACF option\" />\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"feat: create home page with header, footer, index with ACF option\" />\n  </component>\n  <component name=\"WordPressConfiguration\" enabled=\"true\">\n    <wordpressPath>$PROJECT_DIR$</wordpressPath>\n  </component>\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision f3fe5da4b2f3c7ad8b22405fa928af7fe473759b)
++++ b/.idea/workspace.xml	(date 1796219884899)
+@@ -4,11 +4,12 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="f3a841f5-233d-4732-b091-12071a298b0a" name="Changes" comment="feat: create home page with header, footer, index with ACF option">
++    <list default="true" id="f3a841f5-233d-4732-b091-12071a298b0a" name="Changes" comment="feat: finish home page + add footer + css done">
++      <change afterPath="$PROJECT_DIR$/phpcs.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/assets/css/style.css" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/footer.php" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" beforeDir="false" afterPath="$PROJECT_DIR$/web/app/themes/ateg_theme/front-page.php" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/composer.json" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -65,61 +66,61 @@
+   </component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.0" />
+-      <entry key="MS500" value="1.0" />
+-      <entry key="S2" value="1.0" />
+-      <entry key="S5" value="1.0000000000000864" />
+-      <entry key="S10" value="1.0000005048884795" />
+-      <entry key="S30" value="1.0165434586751712" />
+-      <entry key="S60" value="1.228557562202598" />
+-      <entry key="M2" value="1.9703684992807098" />
+-      <entry key="M5" value="4.284644291281709" />
+-      <entry key="M10" value="7.123051161330298" />
+-      <entry key="M15" value="8.869902020927029" />
+-      <entry key="M30" value="11.758167001863015" />
+-      <entry key="H1" value="17.72082949432891" />
+-      <entry key="H2" value="30.273081777212493" />
+-      <entry key="H4" value="46.99629468025084" />
+-      <entry key="D1" value="112.43104966418831" />
+-      <entry key="W1" value="149.04715765533982" />
++      <entry key="MS100" value="2.0224215281009377" />
++      <entry key="MS500" value="6.1429740736116045" />
++      <entry key="S2" value="10.434861679909952" />
++      <entry key="S5" value="11.872954233147057" />
++      <entry key="S10" value="12.421588420724943" />
++      <entry key="S30" value="13.12228124423554" />
++      <entry key="S60" value="13.880952387550339" />
++      <entry key="M2" value="14.671104211406776" />
++      <entry key="M5" value="16.64044805480325" />
++      <entry key="M10" value="23.600996958132495" />
++      <entry key="M15" value="30.69112175856506" />
++      <entry key="M30" value="44.63043165440907" />
++      <entry key="H1" value="59.15294905807784" />
++      <entry key="H2" value="76.96743617016661" />
++      <entry key="H4" value="97.3062950322934" />
++      <entry key="D1" value="167.37691717030918" />
++      <entry key="W1" value="205.67946769410997" />
+     </decayedCancelled>
+     <decayedSelected>
+       <entry key="MS100" value="0.0" />
+       <entry key="MS500" value="0.0" />
+-      <entry key="S2" value="0.0" />
+-      <entry key="S5" value="0.0" />
+-      <entry key="S10" value="0.0" />
+-      <entry key="S30" value="0.0" />
+-      <entry key="S60" value="0.0" />
+-      <entry key="M2" value="0.0" />
+-      <entry key="M5" value="0.0" />
+-      <entry key="M10" value="0.0" />
+-      <entry key="M15" value="0.0" />
+-      <entry key="M30" value="0.0" />
+-      <entry key="H1" value="0.0" />
+-      <entry key="H2" value="0.0" />
+-      <entry key="H4" value="0.0" />
+-      <entry key="D1" value="0.0" />
+-      <entry key="W1" value="0.0" />
++      <entry key="S2" value="1.043676212808002E-234" />
++      <entry key="S5" value="2.555208327068823E-94" />
++      <entry key="S10" value="1.598501900864937E-47" />
++      <entry key="S30" value="2.5190554014423163E-16" />
++      <entry key="S60" value="1.5871532381727704E-8" />
++      <entry key="M2" value="1.259822701086454E-4" />
++      <entry key="M5" value="0.027550137575353947" />
++      <entry key="M10" value="0.16598234115517796" />
++      <entry key="M15" value="0.3020238624747743" />
++      <entry key="M30" value="0.5495669772418773" />
++      <entry key="H1" value="0.7413278473400804" />
++      <entry key="H2" value="0.8610039763787847" />
++      <entry key="H4" value="0.9279029994448694" />
++      <entry key="D1" value="0.9876060986047389" />
++      <entry key="W1" value="0.9982199652368143" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="0.9526379980439373" />
+-      <entry key="MS500" value="0.9903428719330246" />
+-      <entry key="S2" value="0.9975769252644544" />
+-      <entry key="S5" value="0.9990300646389895" />
+-      <entry key="S10" value="0.9995154184423094" />
+-      <entry key="S30" value="1.0163705688385487" />
+-      <entry key="S60" value="1.2284025165144177" />
+-      <entry key="M2" value="1.9701273436734226" />
+-      <entry key="M5" value="4.283204682240937" />
+-      <entry key="M10" value="7.1205365615807725" />
+-      <entry key="M15" value="8.867328529753461" />
+-      <entry key="M30" value="11.756180365084068" />
+-      <entry key="H1" value="17.719569695049433" />
+-      <entry key="H2" value="30.272345930054186" />
+-      <entry key="H4" value="46.99588566817196" />
+-      <entry key="D1" value="112.43097129197074" />
+-      <entry key="W1" value="149.04714598960157" />
++      <entry key="MS100" value="1.9606186357617574" />
++      <entry key="MS500" value="6.10005094152896" />
++      <entry key="S2" value="10.416694090189218" />
++      <entry key="S5" value="11.864707964723106" />
++      <entry key="S10" value="12.417279465568287" />
++      <entry key="S30" value="13.120777289847839" />
++      <entry key="S60" value="13.880169478147904" />
++      <entry key="M2" value="14.670821223844785" />
++      <entry key="M5" value="16.667640636268132" />
++      <entry key="M10" value="23.76606964136029" />
++      <entry key="M15" value="30.991825475445204" />
++      <entry key="M30" value="45.17842040106262" />
++      <entry key="H1" value="59.89300350613017" />
++      <entry key="H2" value="77.82760339205926" />
++      <entry key="H4" value="98.23370682543748" />
++      <entry key="D1" value="168.36442564526354" />
++      <entry key="W1" value="206.67767308207937" />
+     </decayedShown>
+   </component>
+   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/opt/homebrew/Cellar/php/8.5.8/bin/php">
+@@ -192,6 +193,9 @@
+       <path value="$PROJECT_DIR$/vendor/symfony/console" />
+       <path value="$PROJECT_DIR$/vendor/symfony/polyfill-mbstring" />
+     </include_path>
++  </component>
++  <component name="ProblemsViewState">
++    <option name="selectedTabId" value="CurrentFile" />
+   </component>
+   <component name="ProjectColorInfo">{
+   &quot;associatedIndex&quot;: 5
+@@ -209,7 +213,7 @@
+     "RunOnceActivity.git.unshallow": "true",
+     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+     "codeWithMe.voiceChat.enabledByDefault": "false",
+-    "git-widget-placeholder": "main",
++    "git-widget-placeholder": "feature/add-css-and-footer",
+     "list.type.of.created.stylesheet": "CSS",
+     "node.js.detected.package.eslint": "true",
+     "node.js.detected.package.jshint": "true",
+@@ -284,7 +288,15 @@
+       <option name="project" value="LOCAL" />
+       <updated>1796204479582</updated>
+     </task>
+-    <option name="localTasksCounter" value="4" />
++    <task id="LOCAL-00004" summary="feat: finish home page + add footer + css done">
++      <option name="closed" value="true" />
++      <created>1796218289130</created>
++      <option name="number" value="00004" />
++      <option name="presentableId" value="LOCAL-00004" />
++      <option name="project" value="LOCAL" />
++      <updated>1796218289130</updated>
++    </task>
++    <option name="localTasksCounter" value="5" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -304,7 +316,9 @@
+   <component name="VcsManagerConfiguration">
+     <MESSAGE value="ajout .gitignore" />
+     <MESSAGE value="feat: create home page with header, footer, index with ACF option" />
+-    <option name="LAST_COMMIT_MESSAGE" value="feat: create home page with header, footer, index with ACF option" />
++    <MESSAGE value="feat: finish home page + add footer + css done" />
++    <MESSAGE value="feat: add header and footer + css done" />
++    <option name="LAST_COMMIT_MESSAGE" value="feat: add header and footer + css done" />
+   </component>
+   <component name="WordPressConfiguration" enabled="true">
+     <wordpressPath>$PROJECT_DIR$</wordpressPath>

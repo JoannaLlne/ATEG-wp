@@ -50,7 +50,8 @@ $reseaux = array(
             <ul class="site-footer__social">
                 <?php foreach ( $reseaux as $slug => $nom ) : ?>
                     <?php
-                    $url = yoga_option( 'reseau_' . $slug );
+                    $url = ateg_option( 'reseau_' . $slug );
+
                     if ( ! $url ) {
                         continue; // Champ vide : on passe au réseau suivant.
                     }
@@ -59,7 +60,21 @@ $reseaux = array(
                         <a href="<?php echo esc_url( $url ); ?>"
                            aria-label="<?php echo esc_attr( $nom ); ?>"
                            target="_blank" rel="noopener noreferrer">
-                            <!-- Remplace ce commentaire par l'icône (même balisage que ton Twig) -->
+                            <?php if ( 'instagram' === $slug ) : ?>
+                                <svg class="site-footer__social-icon site-footer__social-icon--instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <circle cx="17.5" cy="6.5" r="1"></circle>
+                                </svg>
+                            <?php elseif ( 'facebook' === $slug ) : ?>
+                                <svg class="site-footer__social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M13.5 21v-8h2.8l.4-3h-3.2V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7V10H7v3h2.6v8h3.9z"></path>
+                                </svg>
+                            <?php elseif ( 'linkedin' === $slug ) : ?>
+                                <svg class="site-footer__social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M5.2 9H2v13h3.2V9zM3.6 2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM22 14.5c0-3.5-.8-6.2-4.8-6.2-1.9 0-3.2 1-3.8 1.9V9h-3v13h3.1v-6.4c0-1.7.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.1v-7.5z"></path>
+                                </svg>
+                            <?php endif; ?>
                         </a>
                     </li>
                 <?php endforeach; ?>
@@ -80,23 +95,22 @@ $reseaux = array(
             ?>
         </div>
 
-        <!-- Colonne 3 : newsletter (formulaire décoratif pour l'instant) -->
+        <!-- Colonne 3 : newsletter, inscription à raccorder ultérieurement -->
         <div class="site-footer__col site-footer__col--newsletter">
             <?php if ( $titre_nl ) : ?>
                 <h2 class="site-footer__titre"><?php echo esc_html( $titre_nl ); ?></h2>
             <?php endif; ?>
 
-            <!-- TODO étape 6 : brancher ce formulaire (plugin newsletter ou admin-post.php) -->
-            <form class="newsletter-form" action="#" method="post">
+            <div class="newsletter-form">
                 <label class="screen-reader-text" for="footer-newsletter-email">
                     <?php esc_html_e( 'Your email address', 'yogatheme' ); ?>
                 </label>
-                <input type="email" id="footer-newsletter-email" name="email" required
+                <input type="email" id="footer-newsletter-email" autocomplete="email"
                        placeholder="<?php esc_attr_e( 'Your email address', 'yogatheme' ); ?>">
-                <button type="submit" class="btn btn--accent">
+                <button type="button" class="btn btn--accent" disabled>
                     <?php esc_html_e( 'Subscribe', 'yogatheme' ); ?>
                 </button>
-            </form>
+            </div>
         </div>
     </div>
 
