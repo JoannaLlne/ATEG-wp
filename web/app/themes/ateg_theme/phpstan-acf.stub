@@ -1,0 +1,8 @@
+<?php
+
+function get_field(
+    string $selector,
+    mixed $post_id = false,
+    bool $format_value = true,
+    bool $escape_html = false
+): mixed {}

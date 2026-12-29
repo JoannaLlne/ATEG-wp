@@ -9,6 +9,8 @@ $logo_id   = ateg_option( 'logo' );
 $email     = ateg_option( 'contact_email' );
 $telephone = ateg_option( 'contact_telephone' );
 $titre_nl  = ateg_option( 'footer_newsletter_titre' );
+$email_hint = ateg_option( 'footer_newsletter_placeholder' ) ?: 'Your email address';
+$button_text = ateg_option( 'footer_newsletter_button' ) ?: 'Subscribe';
 $credit    = ateg_option( 'footer_credit' );
 
 // Réseaux sociaux : slug du champ ACF => nom affiché pour les lecteurs d'écran.
@@ -31,7 +33,7 @@ $reseaux = array(
 
             <?php if ( $email ) : ?>
                 <p>
-                    <?php esc_html_e( 'Email :', 'yogatheme' ); ?>
+                    <?php esc_html_e( 'Email :', 'ateg_theme' ); ?>
                     <a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo esc_html( $email ); ?></a>
                 </p>
             <?php endif; ?>
@@ -42,7 +44,7 @@ $reseaux = array(
                 $tel_lien = preg_replace( '/[^0-9+]/', '', $telephone );
                 ?>
                 <p>
-                    <?php esc_html_e( 'Call us :', 'yogatheme' ); ?>
+                    <?php esc_html_e( 'Call us :', 'ateg_theme' ); ?>
                     <a href="<?php echo esc_url( 'tel:' . $tel_lien ); ?>"><?php echo esc_html( $telephone ); ?></a>
                 </p>
             <?php endif; ?>
@@ -83,7 +85,7 @@ $reseaux = array(
 
         <!-- Colonne 2 : menu du pied de page -->
         <div class="site-footer__col site-footer__col--menu">
-            <h2 class="site-footer__titre"><?php esc_html_e( 'Menu', 'yogatheme' ); ?></h2>
+            <h2 class="site-footer__titre"><?php esc_html_e( 'Menu', 'ateg_theme' ); ?></h2>
             <?php
             wp_nav_menu( array(
                 'theme_location' => 'footer',
@@ -103,12 +105,12 @@ $reseaux = array(
 
             <div class="newsletter-form">
                 <label class="screen-reader-text" for="footer-newsletter-email">
-                    <?php esc_html_e( 'Your email address', 'yogatheme' ); ?>
+                    <?php echo esc_html( $email_hint ); ?>
                 </label>
                 <input type="email" id="footer-newsletter-email" autocomplete="email"
-                       placeholder="<?php esc_attr_e( 'Your email address', 'yogatheme' ); ?>">
+                       placeholder="<?php echo esc_attr( $email_hint ); ?>">
                 <button type="button" class="btn btn--accent" disabled>
-                    <?php esc_html_e( 'Subscribe', 'yogatheme' ); ?>
+                    <?php echo esc_html( $button_text ); ?>
                 </button>
             </div>
         </div>
@@ -116,7 +118,7 @@ $reseaux = array(
 
     <!-- Bas de page : copyright avec l'année automatique -->
     <p class="site-footer__copyright">
-        <?php esc_html_e( 'Copyright ©', 'yogatheme' ); ?>
+        <?php esc_html_e( 'Copyright ©', 'ateg_theme' ); ?>
         <?php echo esc_html( wp_date( 'Y' ) ); ?><?php if ( $credit ) : ?>, <?php echo esc_html( $credit ); ?><?php endif; ?>
     </p>
 </footer>

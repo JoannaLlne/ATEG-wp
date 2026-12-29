@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Déclare ce que sait faire le thème.
  * Branché sur le hook "after_setup_theme" (après le chargement du thème).
  */
-function yoga_setup_theme() {
+function ateg_setup_theme() {
     // WordPress gère lui-même la balise <title> de chaque page.
     add_theme_support( 'title-tag' );
 
@@ -24,11 +24,11 @@ function yoga_setup_theme() {
 
     // Emplacements de menus : les clientes y affecteront leurs menus dans l'admin.
     register_nav_menus( array(
-        'primary' => __( 'Menu principal (en-tête)', 'yogatheme' ),
-        'footer'  => __( 'Menu du pied de page', 'yogatheme' ),
+        'primary' => __( 'Menu principal (en-tête)', 'ateg_theme' ),
+        'footer'  => __( 'Menu du pied de page', 'ateg_theme' ),
     ) );
 }
-add_action( 'after_setup_theme', 'yoga_setup_theme' );
+add_action( 'after_setup_theme', 'ateg_setup_theme' );
 
 /**
  * Point de chargement des feuilles CSS
@@ -80,3 +80,45 @@ function ateg_enqueue_assets() {
     }
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_assets' );
+
+/**
+ * Charge les styles et le script de filtrage uniquement sur la page Services.
+ */
+function ateg_enqueue_services_assets(): void {
+    if ( ! is_singular() ) {
+        return;
+    }
+
+    $page = get_post();
+    if ( ! $page || ! has_shortcode( $page->post_content, 'atg_services_page' ) ) {
+        return;
+    }
+
+    $css_path = 'assets/css/services.css';
+    $js_path  = 'assets/js/services.js';
+
+    wp_enqueue_style(
+        'ateg-services-page',
+        get_theme_file_uri( $css_path ),
+        array( 'ateg-base' ),
+        (string) filemtime( get_theme_file_path( $css_path ) )
+    );
+
+    wp_enqueue_script(
+        'ateg-services-page',
+        get_theme_file_uri( $js_path ),
+        array(),
+        (string) filemtime( get_theme_file_path( $js_path ) ),
+        true
+    );
+
+    wp_localize_script(
+        'ateg-services-page',
+        'atgServicesText',
+        array(
+            'oneService'   => 'service available',
+            'manyServices' => 'services available',
+        )
+    );
+}
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_services_assets' );
