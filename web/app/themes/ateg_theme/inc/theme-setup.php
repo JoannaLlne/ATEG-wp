@@ -1,101 +1,114 @@
 <?php
 /**
- * Configure les fonctionnalités, les menus et les styles du thème.
- *
- * @package ATEGTheme
- * @since 1.0.0
+ * Configuration de base du thème : fonctionnalités, menus, styles.
  */
 
 // Sécurité : on bloque l'accès direct au fichier (hors WordPress).
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+    exit;
 }
 
 /**
  * Déclare ce que sait faire le thème.
  * Branché sur le hook "after_setup_theme" (après le chargement du thème).
  */
-function ateg_setup_theme() : void {
-	// WordPress gère lui-même la balise <title> de chaque page.
-	add_theme_support( 'title-tag' );
+function ateg_setup_theme() {
+    // WordPress gère lui-même la balise <title> de chaque page.
+    add_theme_support( 'title-tag' );
 
-	// Active les images mises en avant.
-	add_theme_support( 'post-thumbnails' );
+    // Active les images mises en avant.
+    add_theme_support( 'post-thumbnails' );
 
-	// Génère du HTML5 moderne pour certains éléments natifs.
-	add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
+    // Génère du HTML5 moderne pour certains éléments natifs.
+    add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 
-	// Emplacements de menus : les clientes y affecteront leurs menus dans l'admin.
-	register_nav_menus(
-		[
-			'primary' => __( 'Menu principal (en-tête)', 'ateg_theme' ),
-			'footer'  => __( 'Menu du pied de page', 'ateg_theme' ),
-		]
-	);
+    // Emplacements de menus : les clientes y affecteront leurs menus dans l'admin.
+    register_nav_menus( array(
+        'primary' => __( 'Menu principal (en-tête)', 'ateg_theme' ),
+        'footer'  => __( 'Menu du pied de page', 'ateg_theme' ),
+    ) );
 }
 add_action( 'after_setup_theme', 'ateg_setup_theme' );
 
 /**
- * Charge les feuilles de style sur le site public.
+ * Point de chargement des feuilles CSS
  * Branché sur "wp_enqueue_scripts" (équivalent d'Encore / asset() dans Twig).
  */
-function yoga_enqueue_assets() : void {
-	// style.css : celui qui contient l'en-tête d'identification du thème.
-	wp_enqueue_style(
-		'yoga-style',
-		get_stylesheet_uri(),
-		[],
-		wp_get_theme()->get( 'Version' )
-	);
+function ateg_enqueue_assets() {
+    wp_enqueue_style(
+        'ateg-fonts',
+        'https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap',
+        array(),
+        null
+    );
 
-	// CSS repris de Symfony : ADAPTE le chemin au vrai nom de ton fichier dans assets/.
-	$chemin_css = 'assets/css/style.css';
-    $css_mtime    = filemtime( get_theme_file_path( $chemin_css ) );
-    $css_version = false !== $css_mtime ? (string) $css_mtime : null;
+    $base_path = 'assets/css/base.css';
 
-	wp_enqueue_style(
-		'yoga-main',
-		get_theme_file_uri( $chemin_css ),
-		[ 'yoga-style' ],
-        $css_version
-	);
+    wp_enqueue_style(
+        'ateg-base',
+        get_theme_file_uri( $base_path ),
+        array( 'ateg-fonts' ),
+        (string) filemtime( get_theme_file_path( $base_path ) )
+    );
+
+    $menu_path = 'assets/js/menu.js';
+
+    wp_enqueue_script(
+        'ateg-menu',
+        get_theme_file_uri( $menu_path ),
+        array(),
+        (string) filemtime( get_theme_file_path( $menu_path ) ),
+        true
+    );
+
+    if ( is_front_page() ) {
+        wp_enqueue_style(
+            'ateg-icons',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css',
+            array(),
+            '7.3.1'
+        );
+
+        $home_path = 'assets/css/home.css';
+
+        wp_enqueue_style(
+            'ateg-home',
+            get_theme_file_uri( $home_path ),
+            array( 'ateg-base', 'ateg-icons' ),
+            (string) filemtime( get_theme_file_path( $home_path ) )
+        );
+    }
 }
-add_action( 'wp_enqueue_scripts', 'yoga_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_assets' );
 
 /**
- * Charge les ressources visuelles de la page Services uniquement si nécessaire.
+ * Charge les styles et le script de filtrage uniquement sur la page Services.
  */
-function ateg_enqueue_services_assets() : void {
+function ateg_enqueue_services_assets(): void {
     if ( ! is_singular() ) {
         return;
     }
 
     $page = get_post();
-
     if ( ! $page || ! has_shortcode( $page->post_content, 'atg_services_page' ) ) {
         return;
     }
 
     $css_path = 'assets/css/services.css';
-    $css_file = get_theme_file_path( $css_path );
-    $css_version = file_exists( $css_file ) ? (string) filemtime( $css_file ) : wp_get_theme()->get( 'Version' );
+    $js_path  = 'assets/js/services.js';
 
     wp_enqueue_style(
         'ateg-services-page',
         get_theme_file_uri( $css_path ),
-        array( 'yoga-main' ),
-        $css_version
+        array( 'ateg-base' ),
+        (string) filemtime( get_theme_file_path( $css_path ) )
     );
-
-    $js_path = 'assets/js/services.js';
-    $js_file = get_theme_file_path( $js_path );
-    $js_version = file_exists( $js_file ) ? (string) filemtime( $js_file ) : wp_get_theme()->get( 'Version' );
 
     wp_enqueue_script(
         'ateg-services-page',
         get_theme_file_uri( $js_path ),
         array(),
-        $js_version,
+        (string) filemtime( get_theme_file_path( $js_path ) ),
         true
     );
 
@@ -109,4 +122,3 @@ function ateg_enqueue_services_assets() : void {
     );
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_services_assets' );
-
