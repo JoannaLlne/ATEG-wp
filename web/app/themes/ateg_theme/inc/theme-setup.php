@@ -151,3 +151,32 @@ function ateg_enqueue_services_assets(): void {
     );
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_services_assets' );
+
+/**
+ * Charge le CSS de la page Expat Packages si son shortcode est présent.
+ */
+function ateg_enqueue_packages_assets(): void {
+    if ( ! is_singular() ) {
+        return;
+    }
+
+    $page = get_post();
+
+    if ( ! $page || ! has_shortcode( $page->post_content, 'expat_packages' ) ) {
+        return;
+    }
+
+    $css_path = 'assets/css/packages.css';
+    $css_file = get_theme_file_path( $css_path );
+    $version = file_exists( $css_file )
+        ? (string) filemtime( $css_file )
+        : wp_get_theme()->get( 'Version' );
+
+    wp_enqueue_style(
+        'ateg-packages-page',
+        get_theme_file_uri( $css_path ),
+        array( 'yoga-main' ),
+        $version
+    );
+}
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_packages_assets' );
