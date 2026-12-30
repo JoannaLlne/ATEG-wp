@@ -89,6 +89,24 @@ function ateg_enqueue_assets() {
             (string) filemtime( get_theme_file_path( $about_path ) )
         );
     }
+
+    if ( is_page( 'contact' ) ) {
+        wp_enqueue_style(
+            'ateg-icons',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css',
+            array(),
+            '7.3.1'
+        );
+
+        $contact_path = 'assets/css/contact.css';
+
+        wp_enqueue_style(
+            'ateg-contact',
+            get_theme_file_uri( $contact_path ),
+            array( 'ateg-base', 'ateg-icons' ),
+            (string) filemtime( get_theme_file_path( $contact_path ) )
+        );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_assets' );
 
