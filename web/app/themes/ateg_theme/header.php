@@ -61,7 +61,7 @@ $bouton_header = ateg_option( 'header_bouton' );
 	if ( ! empty( $bouton_header['url'] ) ) :
 		?>
 		<a class="btn btn--outline site-header__bouton" href="<?php echo esc_url( $bouton_header['url'] ); ?>"
-			target="<?php echo esc_attr( $header_target ); ?>"
+			target="<?php echo esc_attr( $header_target ); ?>">
 		<?php echo esc_html( $bouton_header['title'] ); ?>
 		</a>
 	<?php endif; ?>

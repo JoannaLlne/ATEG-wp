@@ -18,5 +18,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Configuration de base : menus, styles, fonctionnalités du thème.
 require_once get_theme_file_path( 'inc/theme-setup.php' );
 
-// Page d'options ACF « Réglages du site » et fonction yoga_option().
+// Page d'options ACF « Réglages du site » et fonction ateg_option().
 require_once get_theme_file_path( 'inc/acf-options.php' );

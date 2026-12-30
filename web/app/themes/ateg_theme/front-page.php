@@ -1,13 +1,4 @@
 <?php
-/**
- * Modèle de la page d’accueil Ask the Expat Girls.
- *
- * Affiche les sections de la page à partir des champs ACF.
- *
- * @package ATEGTheme
- * @since 1.0.0
- */
-
 get_header();
 
 $get_field_or_default = static function ( $field, $fallback ) {
@@ -81,169 +72,131 @@ $contact_url = $get_field_or_default( 'contact_button_url', home_url( '/contact/
 
 ?>
 
-	<main id="primary" class="site-main">
-		<section class="home-hero">
-			<div class="home-hero__inner">
-				<div class="home-hero__content">
-					<p class="home-hero__eyebrow">
-						<?php echo esc_html( $hero_kicker ); ?>
-					</p>
+    <main id="primary" class="site-main">
+        <section class="home-hero">
+            <div class="home-hero__inner">
+                <div class="home-hero__content">
+                    <p class="home-hero__eyebrow">
+                        <?php echo esc_html( $hero_kicker ); ?>
+                    </p>
 
-					<h1 class="home-hero__title">
-						<?php echo esc_html( $hero_title ); ?>
-					</h1>
+                    <h1 class="home-hero__title">
+                        <?php echo esc_html( $hero_title ); ?>
+                    </h1>
 
-					<p class="home-hero__description">
-						<?php echo esc_html( $hero_description ); ?>
-					</p>
+                    <p class="home-hero__description">
+                        <?php echo esc_html( $hero_description ); ?>
+                    </p>
 
-					<div class="home-hero__actions">
-						<a class="home-hero__button" href="<?php echo esc_url( $hero_primary_url ); ?>">
-							<?php echo esc_html( $hero_primary_label ); ?>
-						</a>
+                    <div class="home-hero__actions">
+                        <a class="home-hero__button" href="<?php echo esc_url( $hero_primary_url ); ?>">
+                            <?php echo esc_html( $hero_primary_label ); ?>
+                        </a>
 
-						<a class="home-hero__button" href="<?php echo esc_url( $hero_secondary_url ); ?>">
-							<?php echo esc_html( $hero_secondary_label ); ?>
-						</a>
-					</div>
-				</div>
+                        <a class="home-hero__button" href="<?php echo esc_url( $hero_secondary_url ); ?>">
+                            <?php echo esc_html( $hero_secondary_label ); ?>
+                        </a>
+                    </div>
+                </div>
 
-				<div class="home-hero__media">
-					<?php
-					if ( $hero_image_id ) {
-						echo wp_get_attachment_image(
-							(int) $hero_image_id,
-							'large',
-							false,
-							[
-								'class'   => 'home-hero__image',
-								'loading' => 'eager',
-							]
-						);
-					}
-					?>
-				</div>
-			</div>
-		</section>
+                <div class="home-hero__media">
+                    <?php if ( $hero_image_id ) : ?>
+                        <?php echo wp_get_attachment_image( (int) $hero_image_id, 'large', false, array( 'class' => 'home-hero__image', 'loading' => 'eager' ) ); ?>
+                    <?php else : ?>
+                        <img class="home-hero__image" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/bg.jpg' ) ); ?>" alt="Basque country coast" fetchpriority="high">
+                    <?php endif; ?>
+                </div>
+            </div>
+        </section>
 
-		<section class="home-newsletter">
-			<div class="home-newsletter__inner">
-				<div class="home-newsletter__copy">
-					<h2><?php echo esc_html( $newsletter_title ); ?></h2>
-					<p><?php echo esc_html( $newsletter_text ); ?></p>
-				</div>
+        <section class="home-newsletter" aria-labelledby="home-newsletter-title">
+            <div class="home-newsletter__inner">
+                <div class="home-newsletter__copy">
+                    <h2 id="home-newsletter-title">
+                        <?php echo esc_html( $newsletter_title ); ?>
+                    </h2>
+                    <p><?php echo esc_html( $newsletter_text ); ?></p>
+                </div>
 
-				<div class="home-newsletter__form">
-					<label class="screen-reader-text" for="home-newsletter-email">
-						<?php echo esc_html( $newsletter_placeholder ); ?>
-					</label>
+                <div class="home-newsletter__form">
+                    <label class="screen-reader-text" for="home-newsletter-email">
+                        <?php echo esc_html( $newsletter_placeholder ); ?>
+                    </label>
+                    <input id="home-newsletter-email" type="email" autocomplete="email" placeholder="<?php echo esc_attr( $newsletter_placeholder ); ?>">
+                    <button type="button" disabled><?php echo esc_html( $newsletter_button ); ?></button>
+                </div>
+            </div>
+        </section>
 
-					<input
-							id="home-newsletter-email"
-							type="email"
-							placeholder="<?php echo esc_attr( $newsletter_placeholder ); ?>"
-					>
+        <section class="home-services" id="services">
+            <div class="home-services__inner">
+                <header class="home-services__heading">
+                    <p class="home-services__eyebrow">
+                        <?php echo esc_html( $services_eyebrow ); ?>
+                    </p>
 
-					<button type="button">
-						<?php echo esc_html( $newsletter_button ); ?>
-					</button>
-				</div>
-			</div>
-		</section>
+                    <h2><?php echo esc_html( $services_title ); ?></h2>
 
+                    <p class="home-services__intro">
+                        <?php echo esc_html( $services_intro ); ?>
+                    </p>
+                </header>
 
-		<section class="home-services" id="services">
-			<div class="home-services__inner">
-				<header class="home-services__heading">
-					<p class="home-services__eyebrow">
-						<?php echo esc_html( $services_eyebrow ); ?>
-					</p>
+                <div class="home-services__grid">
+                    <?php foreach ( $service_cards as $card ) : ?>
+                        <article class="home-services__card">
+                            <span class="home-services__icon" aria-hidden="true">
+                                <i class="fa-solid <?php echo esc_attr( $card['icon'] ); ?>"></i>
+                            </span>
+                            <h3><?php echo esc_html( $card['title'] ); ?></h3>
+                            <p><?php echo esc_html( $card['text'] ); ?></p>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
 
-					<h2><?php echo esc_html( $services_title ); ?></h2>
-
-					<p class="home-services__intro">
-						<?php echo esc_html( $services_intro ); ?>
-					</p>
-				</header>
-
-				<div class="home-services__grid">
-					<?php foreach ( $services as $service ) : ?>
-						<article class="home-services__card">
-					<span class="home-services__icon" aria-hidden="true">
-						<?php echo esc_html( $service['icon'] ); ?>
-					</span>
-
-							<h3><?php echo esc_html( $service['title'] ); ?></h3>
-
-							<p><?php echo esc_html( $service['text'] ); ?></p>
-						</article>
-					<?php endforeach; ?>
-				</div>
-
-				<a class="home-services__button" href="<?php echo esc_url( $services_button_url ); ?>">
-					<?php echo esc_html( $services_button_label ); ?>
-					<span aria-hidden="true">→</span>
-				</a>
-			</div>
-		</section>
-
-		<section class="home-about">
-			<div class="home-about__inner">
-				<div class="home-about__media">
-					<?php
-					if ( $about_image_id ) {
-						echo wp_get_attachment_image(
-							(int) $about_image_id,
-							'large',
-							false,
-							[ 'class' => 'home-about__image' ]
-						);
-					}
-					?>
-				</div>
-
-				<div class="home-about__content">
-					<p class="home-about__eyebrow">
-						<?php echo esc_html( $about_eyebrow ); ?>
-					</p>
-
-					<h2><?php echo esc_html( $about_title ); ?></h2>
-
-					<p class="home-about__text">
-						<?php echo esc_html( $about_text ); ?>
-					</p>
-
-					<a class="home-about__button" href="<?php echo esc_url( $about_button_url ); ?>">
-						<?php echo esc_html( $about_button_label ); ?>
-						<span aria-hidden="true">→</span>
-					</a>
-				</div>
-			</div>
-		</section>
-
-        <section
-                class="home-contact"
-                <?php if ( $contact_background_url ) : ?>
-                    style="--home-contact-image: url('<?php echo esc_url( $contact_background_url ); ?>')"
+                <?php if ( $services_url ) : ?>
+                    <a class="home-services__button" href="<?php echo esc_url( $services_url ); ?>">
+                        Discover our services <span aria-hidden="true">→</span>
+                    </a>
                 <?php endif; ?>
-        >
-			<div class="home-contact__inner">
-				<p class="home-contact__eyebrow">
-					<?php echo esc_html( $contact_eyebrow ); ?>
-				</p>
+            </div>
+        </section>
 
-				<h2><?php echo esc_html( $contact_title ); ?></h2>
+        <section class="home-about" aria-labelledby="home-about-title">
+            <div class="home-about__inner">
+                <div class="home-about__media">
+                    <?php if ( $about_image_id ) : ?>
+                        <?php echo wp_get_attachment_image( (int) $about_image_id, 'large', false, array( 'class' => 'home-about__image', 'loading' => 'lazy' ) ); ?>
+                    <?php else : ?>
+                        <img class="home-about__image" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/ZoeVicky.jpg' ) ); ?>" alt="Vicky and Zoe from Ask the Expat Girls" loading="lazy">
+                    <?php endif; ?>
+                </div>
 
-				<p class="home-contact__text">
-					<?php echo esc_html( $contact_text ); ?>
-				</p>
+                <div class="home-about__content">
+                    <p class="home-about__eyebrow"><?php echo esc_html( $about_eyebrow ); ?></p>
+                    <h2 id="home-about-title"><?php echo esc_html( $about_title ); ?></h2>
+                    <p class="home-about__text"><?php echo esc_html( $about_text ); ?></p>
+                    <?php if ( $about_button_url ) : ?>
+                        <a class="home-about__button" href="<?php echo esc_url( $about_button_url ); ?>">
+                            <?php echo esc_html( $about_button_label ); ?> <span aria-hidden="true">→</span>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </section>
 
-				<a class="home-contact__button" href="<?php echo esc_url( $contact_url ); ?>">
-					<?php echo esc_html( $contact_label ); ?>
-				</a>
-			</div>
-		</section>
-
-	</main>
+        <section class="home-contact" id="contact" aria-labelledby="home-contact-title" style="--home-contact-image: url('<?php echo esc_url( $contact_image_url ); ?>');">
+            <div class="home-contact__inner">
+                <p class="home-contact__eyebrow"><?php echo esc_html( $contact_eyebrow ); ?></p>
+                <h2 id="home-contact-title"><?php echo esc_html( $contact_title ); ?></h2>
+                <p class="home-contact__text"><?php echo esc_html( $contact_text ); ?></p>
+                <?php if ( $contact_button_url ) : ?>
+                    <a class="home-contact__button" href="<?php echo esc_url( $contact_button_url ); ?>">
+                        <?php echo esc_html( $contact_button ); ?>
+                    </a>
+                <?php endif; ?>
+            </div>
+        </section>
+    </main>
 
 <?php get_footer(); ?>
