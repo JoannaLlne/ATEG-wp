@@ -175,8 +175,32 @@ function ateg_enqueue_packages_assets(): void {
     wp_enqueue_style(
         'ateg-packages-page',
         get_theme_file_uri( $css_path ),
-        array( 'yoga-main' ),
+        array( 'ateg-base' ),
         $version
     );
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_packages_assets' );
+
+/**
+ * Charge le style commun aux pages légales.
+ */
+function ateg_enqueue_legal_assets(): void {
+    if ( ! is_page_template( 'page-legal.php' ) ) {
+        return;
+    }
+
+    $css_path = 'assets/css/legal.css';
+    $css_file = get_theme_file_path( $css_path );
+
+    $version = file_exists( $css_file )
+        ? (string) filemtime( $css_file )
+        : wp_get_theme()->get( 'Version' );
+
+    wp_enqueue_style(
+        'ateg-legal-page',
+        get_theme_file_uri( $css_path ),
+        array( 'ateg-base' ),
+        $version
+    );
+}
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_legal_assets' );
