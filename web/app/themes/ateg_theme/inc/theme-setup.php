@@ -204,3 +204,36 @@ function ateg_enqueue_legal_assets(): void {
     );
 }
 add_action( 'wp_enqueue_scripts', 'ateg_enqueue_legal_assets' );
+
+/**
+ * Charge les styles des pages 404 et des aperçus de compte.
+ */
+function ateg_enqueue_utility_pages_assets(): void {
+    if ( is_404() ) {
+        $css_path = 'assets/css/404.css';
+
+        wp_enqueue_style(
+            'ateg-404',
+            get_theme_file_uri( $css_path ),
+            array( 'ateg-base' ),
+            (string) filemtime( get_theme_file_path( $css_path ) )
+        );
+
+        return;
+    }
+
+    if (
+        is_page_template( 'page-login.php' )
+        || is_page_template( 'page-register.php' )
+    ) {
+        $css_path = 'assets/css/account.css';
+
+        wp_enqueue_style(
+            'ateg-account',
+            get_theme_file_uri( $css_path ),
+            array( 'ateg-base' ),
+            (string) filemtime( get_theme_file_path( $css_path ) )
+        );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'ateg_enqueue_utility_pages_assets' );
