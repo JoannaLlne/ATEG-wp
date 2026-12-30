@@ -3,14 +3,21 @@ web/app/plugins/*
 !web/app/plugins/.gitkeep
 # Ignore Composer-installed mu-plugin directories; single-file mu-plugins are tracked intentionally
 web/app/mu-plugins/*/
+!web/app/plugins/ateg-services/
+!web/app/plugins/ateg-services/**
+!web/app/plugins/ateg-packages/
+!web/app/plugins/ateg-packages/**
 web/app/themes/twentytwentyfive/
 web/app/upgrade
 web/app/uploads/*
 !web/app/uploads/.gitkeep
 web/app/cache/*
+# Language packs downloaded and updated by WordPress
+web/app/languages/
+# Default theme installed with WordPress 7.2
+web/app/themes/ipsum/
 
 /.idea/
-.idea/
 .DS_Store
 
 # WordPress

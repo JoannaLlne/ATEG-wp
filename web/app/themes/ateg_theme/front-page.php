@@ -16,14 +16,14 @@ $get_field_or_default = static function ( $field, $fallback ) {
 	return $value ?: $fallback;
 };
 
-$hero_kicker          = $get_field_or_default( 'hero_kicker', 'YOUR EXPAT PARTNER IN FRANCE' );
-$hero_title           = $get_field_or_default( 'hero_title', 'Moving to France doesn’t need to be so difficult.' );
-$hero_description     = $get_field_or_default( 'hero_description', 'The French bureaucratic system can be overwhelming, especially if you don’t have a high level of French. We’re here to take the hassle of the French administration process away from you!' );
-$hero_primary_label   = $get_field_or_default( 'hero_primary_label', 'Learn more' );
-$hero_primary_url     = $get_field_or_default( 'hero_primary_url', '#services' );
+$hero_kicker = $get_field_or_default( 'hero_kicker', 'YOUR EXPAT PARTNER IN FRANCE' );
+$hero_title = $get_field_or_default( 'hero_title', 'Moving to France doesn’t need to be so difficult.' );
+$hero_description = $get_field_or_default( 'hero_description', 'The French bureaucratic system can be overwhelming, especially if you don’t have a high level of French. We’re here to take the hassle of the French administration process away from you!' );
+$hero_primary_label = $get_field_or_default( 'hero_primary_label', 'Learn more' );
+$hero_primary_url = $get_field_or_default( 'hero_primary_url', '#services' );
 $hero_secondary_label = $get_field_or_default( 'hero_secondary_label', 'Contact' );
-$hero_secondary_url   = $get_field_or_default( 'hero_secondary_url', '#contact' );
-$hero_image_id        = get_field( 'hero_image' );
+$hero_secondary_url = $get_field_or_default( 'hero_secondary_url', '#contact' );
+$hero_image_id = get_field( 'hero_image', get_queried_object_id() );
 
 // Background image section
 $contact_background_id = get_field( 'contact_background_image' );
@@ -31,17 +31,17 @@ $contact_background_url = $contact_background_id
         ? wp_get_attachment_image_url( (int) $contact_background_id, 'full' )
         : '';
 
-$newsletter_title       = $get_field_or_default( 'home_newsletter_title', 'NEWSLETTER' );
-$newsletter_text        = $get_field_or_default( 'home_newsletter_text', 'Get practical visa updates, moving to France tips, French admin guidance and exclusive resources — straight to your inbox! Sign up to our Newsletter for FREE today.' );
+$newsletter_title = $get_field_or_default( 'home_newsletter_title', 'NEWSLETTER' );
+$newsletter_text = $get_field_or_default( 'home_newsletter_text', 'Get practical visa updates, moving to France tips, French admin guidance and exclusive resources — straight to your inbox! Sign up to our Newsletter for FREE today.' );
 $newsletter_placeholder = $get_field_or_default( 'home_newsletter_placeholder', 'Your email address' );
-$newsletter_button      = $get_field_or_default( 'home_newsletter_button', 'Subscribe' );
+$newsletter_button = $get_field_or_default( 'home_newsletter_button', 'Subscribe' );
 
 $services_eyebrow = $get_field_or_default( 'services_eyebrow', 'OUR SERVICES' );
-$services_title   = $get_field_or_default( 'services_title', 'Expat services to help you settle into France easier' );
-$services_intro   = $get_field_or_default( 'services_intro', 'We’re here to help with whatever your query is, from visa applications to general living advice. We’re here to answer your questions.' );
+$services_title = $get_field_or_default( 'services_title', 'Expat services to help you settle into France easier' );
+$services_intro = $get_field_or_default( 'services_intro', 'We’re here to help with whatever your query is, from visa applications to general living advice. We’re here to answer your questions.' );
 
 $services_button_label = $get_field_or_default( 'services_button_label', 'DISCOVER OUR SERVICES' );
-$services_button_url   = $get_field_or_default( 'services_button_url', '#services' );
+$services_button_url = $get_field_or_default( 'services_button_url', '#services' );
 
 $services = [
 	[
@@ -66,18 +66,18 @@ $services = [
 	],
 ];
 
-$about_eyebrow      = $get_field_or_default( 'about_eyebrow', 'ABOUT US' );
-$about_title        = $get_field_or_default( 'about_title', 'Hi, we’re Zoe & Vicky!' );
-$about_text         = $get_field_or_default( 'about_text', 'Vicky and Zoe, the owners of Ask the Expat Girls, have lived in France for over ten years and know first-hand how tricky and overwhelming settling into a new country can be. We’ve set up this business to help other expats like us adapt to French life more easily!' );
-$about_image_id     = get_field( 'about_image' );
+$about_eyebrow = $get_field_or_default( 'about_eyebrow', 'ABOUT US' );
+$about_title = $get_field_or_default( 'about_title', 'Hi, we’re Zoe & Vicky!' );
+$about_text  = $get_field_or_default( 'about_text', 'Vicky and Zoe, the owners of Ask the Expat Girls, have lived in France for over ten years and know first-hand how tricky and overwhelming settling into a new country can be. We’ve set up this business to help other expats like us adapt to French life more easily!' );
+$about_image_id  = get_field( 'about_image' );
 $about_button_label = $get_field_or_default( 'about_button_label', 'LEARN MORE' );
-$about_button_url   = $get_field_or_default( 'about_button_url', '#contact' );
+$about_button_url = $get_field_or_default( 'about_button_url', '#contact' );
 
 $contact_eyebrow = $get_field_or_default( 'contact_eyebrow', 'READY TO MOVE TO FRANCE?' );
-$contact_title   = $get_field_or_default( 'contact_title', 'We are here to help!' );
-$contact_text    = $get_field_or_default( 'contact_text', 'We will hold your hand every step of the way, and help you to get settled into France. Fill out a form to give us your information, and we’ll reach out to you.' );
-$contact_label   = $get_field_or_default( 'contact_button_label', 'Contact us' );
-$contact_url     = $get_field_or_default( 'contact_button_url', home_url( '/contact/' ) );
+$contact_title = $get_field_or_default( 'contact_title', 'We are here to help!' );
+$contact_text = $get_field_or_default( 'contact_text', 'We will hold your hand every step of the way, and help you to get settled into France. Fill out a form to give us your information, and we’ll reach out to you.' );
+$contact_label = $get_field_or_default( 'contact_button_label', 'Contact us' );
+$contact_url = $get_field_or_default( 'contact_button_url', home_url( '/contact/' ) );
 
 ?>
 
